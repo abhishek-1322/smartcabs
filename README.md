@@ -65,6 +65,13 @@ The header, hero, colours, fonts and images are unchanged from the original site
   - quick links (they jump to sections, even from the FAQ page);
   - services;
   - contact details.
+- **FAQ page:**
+  - a dark header card with a search box (it searches questions and answers);
+  - category buttons, a sticky sidebar on desktop;
+  - questions that open and close in place;
+  - a "Still have questions?" card with Call Now / WhatsApp.
+
+  The original links (`/faq#/per-km-scheme` and `/faq#/per-km-scheme/per-km-available`) still work: they open that category or answer. The FAQ now has 16 questions in 6 categories. Each new answer restates information already on the site (services, airports, fleet, routes, refund policy, lucky draw, response time). The original "Per km available" answer is kept word for word. Edit or add questions in `FAQ` in `src/data/site.js`.
 - Sections fade in as they scroll into view. With reduced motion turned on, they appear without animation.
 - Removed: the GoDaddy placeholder texts ("...", "Add a description about this category", "Add a footnote if this applies to your business", "More").
 
@@ -101,7 +108,7 @@ There is also a hidden honeypot field, `_app_id` (the same name the live forms u
 
 ## Verified for the redesign
 
-All 36 browser checks pass at 1440 px and 390 px:
+All 35 site checks and 12 FAQ-page checks pass at 1440 px and 390 px:
 
 - Tabs: switching by mouse and keyboard; typed values are kept.
 - Validation on every form.

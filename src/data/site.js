@@ -196,11 +196,60 @@ export const FAQ = {
   title: 'Frequently Asked Questions',
   description: 'Please reach out to us if you cannot find an answer to your question.',
   allCategoriesLabel: 'All Categories',
+  // Every answer below restates information already published on the site (services, highlights,
+  // fleet, routes, refund policy, lucky draw). "Per Km Scheme" is the original question from the live site.
   categories: [
+    {
+      slug: 'booking',
+      title: 'Booking',
+      questions: [
+        { slug: 'how-to-book', title: 'How do I book a taxi?', answer: 'Fill in the One Way or Round-Trip form on our home page, call us on +91 94644 19801, or send us a WhatsApp message. We will confirm your trip and fare.' },
+        { slug: 'available-24x7', title: 'Are you available 24x7?', answer: 'Yes. We are available 24X7 – we are just a Call/Text away.' },
+        { slug: 'response-time', title: 'How quickly will you respond?', answer: 'We respond within 2 mins. If there is any emergency, we suggest you make a call.' },
+        { slug: 'trip-types', title: 'What kind of trips do you offer?', answer: 'One Way, Round-Trip & Up-Down, Tour Packages and Delhi Airport transfers.' },
+        { slug: 'all-india', title: 'Do you travel outside Punjab?', answer: 'Yes. We provide All Over INDIA Service, including tour packages across the country.' },
+        { slug: 'privacy', title: 'Are my details safe with you?', answer: 'Yes. We keep your details private and end to end encrypted.' },
+      ],
+    },
     {
       slug: 'per-km-scheme',
       title: 'Per Km Scheme',
-      questions: [{ slug: 'per-km-available', title: 'Per km available', answer: 'yes we do provide taxi on per kilometer charges' }],
+      questions: [
+        { slug: 'per-km-available', title: 'Per km available', answer: 'yes we do provide taxi on per kilometer charges' },
+        { slug: 'trip-fare', title: 'How do I find out the fare for my trip?', answer: 'Use the Get Fare form on our home page, or enquire on WhatsApp with your pickup and drop locations, and we will share the fare for your trip.' },
+      ],
+    },
+    {
+      slug: 'airport-transfers',
+      title: 'Airport Transfers',
+      questions: [
+        { slug: 'which-airports', title: 'Which airports do you serve?', answer: 'Chandigarh, Amritsar and Delhi Airport, 24x7.' },
+        { slug: 'delhi-igi-cities', title: 'Which cities do you cover for Delhi IGI Airport?', answer: 'We run Delhi Airport trips from Ludhiana, Amritsar, Chandigarh, Jalandhar, Hoshiarpur, Phagwara, Moga, Khanna, Mohali, Patiala, Barnala, Batala and many more cities. See the "To Delhi Airport" section on our home page to search for your city.' },
+      ],
+    },
+    {
+      slug: 'fleet',
+      title: 'Our Fleet',
+      questions: [
+        { slug: 'which-cars', title: 'Which cars are available?', answer: 'Luxury: Innova Hycross, Innova Crysta and Urbania. Premium: Kia Carens. Economic: Ertiga, Swift Dezire and Aura.' },
+        { slug: 'group-travel', title: 'Do you have vehicles for group travel?', answer: 'Yes. Our Tempo Traveller comes in 12, 17 and 26 seat options for group touring, and the Urbania is available for business class group touring.' },
+      ],
+    },
+    {
+      slug: 'cancellation-refunds',
+      title: 'Cancellation & Refunds',
+      questions: [
+        { slug: 'when-refund', title: 'When do I get a 100% refund?', answer: 'You get a 100% refund if you cancel your ride at least 24 HRS before the scheduled pickup time, or if a driver fails to arrive or cancels the ride on their end.' },
+        { slug: 'refund-time', title: 'How long does a refund take?', answer: 'Refunds are processed immediately but may take 3 to 5 business days to appear on your bank statement.' },
+        { slug: 'journey-issue', title: 'What if I have a problem during my journey?', answer: 'If you experience any vehicle issues or safety concerns during your journey, please contact our support team within 1 hour for a partial or full fare review.' },
+      ],
+    },
+    {
+      slug: 'offers',
+      title: 'Offers & Lucky Draw',
+      questions: [
+        { slug: 'lucky-draw', title: 'What is the monthly lucky draw?', answer: 'We announce a lucky winner at the end of every month. The winning passenger gets their full fare refunded.' },
+      ],
     },
   ],
 };
