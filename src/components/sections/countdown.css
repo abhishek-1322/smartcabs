@@ -1,0 +1,32 @@
+.countdown { position: relative; padding: var(--section-pad) 0; background: var(--c-primary); }
+.countdown__bg {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, .24), rgba(0, 0, 0, .24)), var(--bg-sm);
+  background-size: cover; background-position: center;
+}
+@media (min-width: 1024px) { .countdown__bg { background-image: linear-gradient(rgba(0, 0, 0, .24), rgba(0, 0, 0, .24)), var(--bg-md); } }
+@media (min-width: 1536px) { .countdown__bg { background-image: linear-gradient(rgba(0, 0, 0, .24), rgba(0, 0, 0, .24)), var(--bg-lg); } }
+@media (min-width: 1921px) { .countdown__bg { background-image: linear-gradient(rgba(0, 0, 0, .24), rgba(0, 0, 0, .24)), var(--bg-xl); } }
+.countdown__container { position: relative; }
+.countdown__cell { text-align: center; }
+@media (min-width: 768px) { .grid > .countdown__cell { flex-basis: 83.3333%; max-width: 83.3333%; margin-left: 8.3333%; } }
+@media (min-width: 1024px) { .grid > .countdown__cell { flex-basis: 66.6667%; max-width: 66.6667%; margin-left: 16.6667%; } }
+.countdown__heading {
+  margin-bottom: 32px; font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.25;
+  letter-spacing: 0.031em; color: #fff;
+}
+.countdown__text { margin-bottom: 32px; }
+.countdown__text p { font-size: var(--fs-ml); line-height: 1.25; color: #fff; }
+.countdown__tiles { display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; }
+.countdown__tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 72px; padding: 12px 8px; background: #fff; color: var(--c-ink-3); border-radius: 4px;
+}
+.countdown__num { font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.2; }
+.countdown__unit { font-size: var(--fs-xs); letter-spacing: 1px; text-transform: uppercase; }
+.countdown__unit--desk { display: none; }
+@media (min-width: 768px) {
+  .countdown__tile { min-width: 112px; }
+  .countdown__unit--desk { display: inline; }
+  .countdown__unit--mob { display: none; }
+}

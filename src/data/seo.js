@@ -1,0 +1,28 @@
+// Per-route metadata copied verbatim from the live site. Used by the client
+// (usePageMeta) and by the production server (injected into index.html so
+// crawlers receive the correct tags without running JavaScript).
+
+export const SITE_URL = 'https://smartcabs.in';
+
+export const PAGE_META = {
+  '/': {
+    title: 'Smart Cabs',
+    description:
+      'fastest safe reliable TAXI services in ludhiana \nShaan e cab\nhttps://Mahadevtourtravels.com\nhttps://www.abtaxiservices.com\nhttps://www.singhsaabtaxiservice.in/',
+    canonical: `${SITE_URL}/`,
+    ogDescription: 'All Over INDIA Service \n+91 7059223000',
+  },
+  '/faq': {
+    title: 'Smart Cabs',
+    description:
+      'Explore Smart Cabs FAQ for insightful answers about our services and customer support. Get informed and ready for your next ride!',
+    canonical: `${SITE_URL}/faq`,
+    ogDescription: null,
+  },
+  notFound: {
+    title: 'Smart Cabs',
+    description: null,
+    canonical: null,
+    ogDescription: null,
+  },
+};

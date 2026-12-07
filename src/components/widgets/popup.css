@@ -1,0 +1,27 @@
+.popup { position: fixed; inset: 0; z-index: 10003; overflow: auto; background: rgba(0, 0, 0, .6); }
+.popup__body { width: 100%; padding: 0 4px; }
+.popup__card {
+  position: relative; margin: 16px; padding-bottom: 16px; background: #fff; border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(117, 117, 117, .4); text-align: center;
+}
+.popup__close-wrap { position: absolute; top: 0; right: 0; padding: 16px 16px 8px; z-index: 1; }
+.popup__close { display: flex; }
+.popup__close svg { padding: 4px; border-radius: 50%; background: #fff; color: var(--c-ink-3); }
+.popup__scroll { border-radius: 12px; overflow: hidden; }
+.popup__img { width: 100%; height: auto; border-radius: 12px 12px 0 0; }
+.popup__content { padding: 32px; }
+.popup__title {
+  margin-bottom: 16px; font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.25;
+  letter-spacing: 0.031em; color: var(--c-ink-3);
+}
+.popup__text { margin-bottom: 16px; }
+.popup__text p { font-size: var(--fs-md); line-height: 1.5; color: var(--c-body); }
+.popup__btn { width: 100%; }
+@media (min-width: 768px) {
+  .popup__body { position: absolute; top: 0; left: calc(50% - 300px); width: 600px; margin: 24px 0; padding: 0; }
+  .popup__card {
+    position: fixed; top: 50%; left: 50%; width: 515px; margin: 0; padding-bottom: 0;
+    transform: translate(-50%, -50%);
+  }
+  .popup__btn { width: auto; }
+}

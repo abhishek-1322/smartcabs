@@ -1,0 +1,15 @@
+.marquee { margin-top: 32px; overflow: hidden; text-align: center; }
+.marquee__wrapper { padding: 24px 0; overflow: hidden; white-space: nowrap; }
+.marquee__banner {
+  display: inline-block; margin-bottom: 1px; white-space: nowrap;
+  animation: scrollingMarquee 60s linear infinite forwards;
+}
+.marquee:hover .marquee__banner { animation-play-state: paused; }
+.marquee__item { display: inline-block; padding-right: 56px; }
+.marquee__text {
+  display: inline-block; font-family: var(--font-display); font-weight: 700;
+  font-size: 20px; line-height: 1; letter-spacing: 0.15em; text-transform: uppercase; color: var(--c-ink);
+}
+@media (min-width: 768px) { .marquee__text { font-size: 32px; } }
+@keyframes scrollingMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee__banner { animation: none; } }

@@ -1,0 +1,10 @@
+.not-found__inner {
+  max-width: 700px; margin: 60px auto; padding: 58px 0 57px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.not-found__title {
+  font-family: var(--font-display); font-size: var(--fs-xl); line-height: 1.25; letter-spacing: 0.031em; color: var(--c-ink-3);
+}
+@media (min-width: 768px) { .not-found__title { font-size: var(--fs-lg); } }
+.not-found__text { margin-top: 24px; font-size: var(--fs-ml); line-height: 1.5; color: var(--c-body); }
+.not-found__btn { margin-top: 32px; }
