@@ -84,7 +84,7 @@ export default function Faq() {
   else if (category) view = <Category category={category} />;
 
   return (
-    <Layout footerVariant="primary">
+    <Layout>
       <section className="section section--white faq">{view}</section>
     </Layout>
   );

@@ -4,16 +4,25 @@ import Home from './pages/Home.jsx';
 import Faq from './pages/Faq.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+// Scroll to top on page change, or to the section in the hash (e.g. "/#fleet").
+// FAQ uses "#/category" hashes for its own views, so those are left alone.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash && !hash.startsWith('#/')) {
+      const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 60);
+      return () => clearTimeout(t);
+    }
+    if (!hash) window.scrollTo(0, 0);
+    return undefined;
+  }, [pathname, hash]);
   return null;
 }
 
 export default function App() {
   return (
     <>
-      <ScrollToTop />
+      <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/faq" element={<Faq />} />

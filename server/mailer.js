@@ -21,7 +21,9 @@ function getTransporter() {
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export async function sendSubmission(form, values) {
-  const rows = form.fields.map((f) => [f.label, values[f.name] || '—']);
+  // Prefix grouped labels so e.g. the two "From" fields of the round-trip form stay distinguishable.
+  const PREFIX = { onward: 'Onward ', return: 'Return ' };
+  const rows = form.fields.map((f) => [`${PREFIX[f.group] || ''}${f.label}`, values[f.name] || '—']);
   const replyField = form.fields.find((f) => f.replyTo);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   const html = `<table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif">${rows

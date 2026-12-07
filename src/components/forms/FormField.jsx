@@ -8,7 +8,7 @@ export default function FormField({ field, value, error, onChange }) {
   const errorId = `${id}-err`;
 
   return (
-    <div className="form-field">
+    <div className={`form-field form-field--${field.type}`}>
       {field.type === 'textarea' ? (
         <textarea
           id={id}

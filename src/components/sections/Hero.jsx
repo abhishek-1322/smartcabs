@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { HERO } from '../../data/site.js';
+import { CALL_NOW, HERO } from '../../data/site.js';
+import { PhoneIcon } from '../ui/Icons.jsx';
 import useFadeIn from '../../hooks/useFadeIn.js';
 import './hero.css';
 
@@ -21,7 +21,8 @@ export default function Hero() {
               <p><strong>{HERO.subLines[1]}</strong></p>
             </div>
             <div className="hero__cta">
-              <Link to={HERO.cta.to} className="btn btn--primary hero__btn">{HERO.cta.label}</Link>
+              <a href="#booking" className="btn btn--primary btn--pill hero__btn">{HERO.cta.label}</a>
+              <a href={CALL_NOW.href} className="btn btn--ghost-light btn--pill hero__btn"><PhoneIcon size={18} /> {CALL_NOW.label}</a>
             </div>
           </div>
         </div>

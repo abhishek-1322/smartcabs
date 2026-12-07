@@ -215,3 +215,55 @@ export const RECAPTCHA_NOTICE = {
   privacy: { label: 'Privacy Policy', href: 'https://policies.google.com/privacy' },
   terms: { label: 'Terms of Service', href: 'https://policies.google.com/terms' },
 };
+
+/* ---------- Redesign additions ---------- */
+
+// "Call Now" buttons dial the main business number (also the WhatsApp number).
+export const CALL_NOW = { label: 'Call Now', number: '+91 94644 19801', href: 'tel:+919464419801' };
+
+// Floating WhatsApp button – opens a chat with the business number.
+export const WHATSAPP_FLOAT = {
+  label: 'Chat on WhatsApp',
+  href: whatsapp('Hi%20Smart%20Cabs%2C%20I%20want%20to%20book%20a%20taxi'),
+};
+
+// Social profiles shown in the footer. Paste the full profile URLs here –
+// an icon is only rendered when its URL is filled in (no dead links).
+export const SOCIAL_LINKS = [
+  { name: 'Instagram', href: '' },
+  { name: 'Facebook', href: '' },
+  { name: 'YouTube', href: '' },
+];
+
+// Facts taken from the existing site copy (no new claims).
+export const BOOKING = {
+  eyebrow: 'Book Your Ride',
+  title: 'Get your fare in minutes',
+  text: 'If there is any Emergency, we suggest you to make a call',
+  highlights: [
+    { icon: 'plane', text: 'Chandigarh, Amritsar & Delhi Airport (24x7)' },
+    { icon: 'clock', text: 'We respond within 2 mins' },
+    { icon: 'refund', text: '100% refund if you cancel at least 24 HRS before pickup' },
+    { icon: 'shield', text: 'We keep your details private and end to end encrypted' },
+  ],
+  tabs: [
+    { id: 'one-way', label: 'One Way Service', short: 'One Way', icon: 'navigation' },
+    { id: 'round-trip', label: 'Round-Trip & Up-Down', short: 'Round Trip', icon: 'repeat' },
+  ],
+};
+
+export const FOOTER = {
+  tagline: 'Your Personal Chauffeur, Just a Tap Away',
+  about: 'All Over INDIA Service. One Way, Round-Trip & Up-Down, Tour Packages and Delhi Airport transfers from Ludhiana.',
+  ctaTitle: '24X7 Hrs Available',
+  ctaText: 'We are just a Call/Text away',
+  quickLinks: [
+    { label: 'Home', to: '/' },
+    { label: 'Book a Ride', to: '/#booking' },
+    { label: 'Our Fleets', to: '/#fleet' },
+    { label: 'Delhi Airport Pricing', to: '/#pricing' },
+    { label: 'Contact Us', to: '/#contact-us' },
+    { label: 'FAQ', to: '/faq' },
+  ],
+  services: ['One Way Service', 'Round-Trip & Up-Down', 'Tour Packages', 'Delhi Airport Transfers'],
+};

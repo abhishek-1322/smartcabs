@@ -1,0 +1,50 @@
+/* Floating WhatsApp – stacked above the chat bubble (chat: bottom 22px, 58px tall) */
+.float-wa {
+  position: fixed; right: 22px; bottom: 92px; z-index: 10000;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-whatsapp); color: #fff;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, .45);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.float-wa::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--c-whatsapp);
+  z-index: -1; animation: wa-pulse 2.4s ease-out infinite;
+}
+.float-wa:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 10px 24px rgba(37, 211, 102, .55); }
+.float-wa__tip {
+  position: absolute; right: 70px; top: 50%; transform: translate(8px, -50%); opacity: 0; pointer-events: none;
+  padding: 8px 14px; border-radius: 999px; background: var(--c-dark); color: #fff;
+  font-size: 13px; font-weight: 700; white-space: nowrap; transition: opacity .2s, transform .2s;
+}
+.float-wa:hover .float-wa__tip, .float-wa:focus-visible .float-wa__tip { opacity: 1; transform: translate(0, -50%); }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+
+/* Floating Call Now pill – bottom left */
+.float-call {
+  position: fixed; left: 22px; bottom: 22px; z-index: 10000;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 18px 7px 7px; border-radius: 999px;
+  background: var(--c-dark); color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+  transition: transform .25s ease, background-color .25s;
+}
+.float-call:hover { transform: translateY(-3px); background: #000; }
+.float-call__icon {
+  position: relative; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--c-primary); color: var(--c-ink-2);
+  animation: ring 2.8s ease-in-out infinite;
+}
+.float-call__text { display: flex; flex-direction: column; line-height: 1.2; }
+.float-call__text strong { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.float-call__text small { font-size: 12px; color: rgba(255, 255, 255, .7); }
+@keyframes ring {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(-14deg); } 78% { transform: rotate(12deg); }
+  82% { transform: rotate(-10deg); } 86% { transform: rotate(8deg); }
+}
+@media (max-width: 767px) {
+  .float-call { padding-right: 16px; }
+  .float-call__text small { display: none; }
+  .float-wa__tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .float-wa::before, .float-call__icon { animation: none; } }

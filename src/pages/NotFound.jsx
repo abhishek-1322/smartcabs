@@ -7,7 +7,7 @@ import './not-found.css';
 export default function NotFound() {
   usePageMeta('notFound');
   return (
-    <Layout footerVariant="primary">
+    <Layout>
       <section className="section section--white not-found">
         <div className="container not-found__inner">
           <h1 className="not-found__title">{NOT_FOUND.title}</h1>

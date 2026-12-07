@@ -97,3 +97,61 @@ export function ChatCloseIcon(props) {
     </svg>
   );
 }
+
+/* ---------- Redesign icons (stroke style, based on Feather / Lucide – MIT / ISC) ---------- */
+function Stroke({ children, size = 24, ...props }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      {children}
+    </svg>
+  );
+}
+
+const PHONE_PATH = 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z';
+
+export const PhoneIcon = (p) => <Stroke {...p}><path d={PHONE_PATH} /></Stroke>;
+export const WhatsAppIcon = (p) => (
+  <Stroke {...p}>
+    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    <path d={PHONE_PATH} transform="translate(7.2 7.2) scale(0.4)" strokeWidth="4.5" />
+  </Stroke>
+);
+export const InstagramIcon = (p) => (
+  <Stroke {...p}>
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </Stroke>
+);
+export const FacebookIcon = (p) => <Stroke {...p}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></Stroke>;
+export const YouTubeIcon = (p) => (
+  <Stroke {...p}>
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+  </Stroke>
+);
+export const MapPinIcon = (p) => <Stroke {...p}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></Stroke>;
+export const ClockIcon = (p) => <Stroke {...p}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></Stroke>;
+export const CheckCircleIcon = (p) => <Stroke {...p}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></Stroke>;
+export const ShieldIcon = (p) => <Stroke {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></Stroke>;
+export const SearchIcon = (p) => <Stroke {...p}><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></Stroke>;
+export const ArrowRightIcon = (p) => <Stroke {...p}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></Stroke>;
+export const NavigationIcon = (p) => <Stroke {...p}><polygon points="3 11 22 2 13 21 11 13 3 11" /></Stroke>;
+export const RepeatIcon = (p) => (
+  <Stroke {...p}>
+    <polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" />
+    <polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />
+  </Stroke>
+);
+export const ChevronLeftIcon = (p) => <Stroke {...p}><polyline points="15 18 9 12 15 6" /></Stroke>;
+export const ChevronRightIcon = (p) => <Stroke {...p}><polyline points="9 18 15 12 9 6" /></Stroke>;
+export const InfoIcon = (p) => <Stroke {...p}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></Stroke>;
+export const RefundIcon = (p) => <Stroke {...p}><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></Stroke>;
+export const PlaneIcon = (p) => <Stroke {...p}><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></Stroke>;
+export const UsersIcon = (p) => (
+  <Stroke {...p}>
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </Stroke>
+);

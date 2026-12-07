@@ -31,15 +31,56 @@ src/
   data/            all copy, links, form definitions, SEO meta (verbatim from the live site)
   components/
     layout/        PromoBanner, Header (+ mobile drawer), Footer, Layout
-    sections/      Hero, One Way, Round-Trip, Spotlight, Menu/Pricing, Countdown, Refund, Contact
+    sections/      Hero, Booking (One Way / Round-Trip tabs), Fleet, Spotlight, Routes, Countdown, Refund, Contact
     forms/         EnquiryForm, floating-label FormField, reCAPTCHA notice
-    widgets/       SitePopup, CookieBanner, ChatWidget
+    widgets/       SitePopup, CookieBanner, ChatWidget, FloatingActions (WhatsApp + Call Now)
     ui/            Icons (SVGs copied from the live site), Marquee
-  hooks/           useEnquiryForm, useCountdown, useMediaQuery, usePageMeta, useFadeIn
+  hooks/           useEnquiryForm, useCountdown, usePageMeta, useFadeIn, useReveal
   pages/           Home, Faq (hash routes #/category/question), NotFound
   styles/          global.css (fonts, tokens, breakpoints, type scale, buttons)
 public/            assets (images, video, fonts), manifest, robots.txt, sitemap.xml
 ```
+
+## Redesign (December 2026)
+
+The header, hero, colours, fonts and images are unchanged from the original site. Everything below the hero was redesigned at the owner's request:
+
+- **Booking:** One Way and Round-Trip are one card with animated tabs. You can switch with the mouse or the arrow keys, and the form keeps its values. Fields are grouped (Trip details / Onward / Return / Your details). Next to the card is a dark panel with the key facts and Call Now / WhatsApp buttons.
+- **Our Fleets:** cards with category badges, image zoom on hover, and filter chips (All / Luxury / Premium / Economic / Group Travel).
+- **Tour Packages:** the slideshow has arrows and dots, and pauses on hover.
+- **To Delhi Airport:** route cards with a city search box. The first 9 routes are shown, with a "Show all 32 routes" button.
+- **Countdown, refund policy and contact:** rebuilt as cards. The refund wording is unchanged. The contact form is always visible, and the map is rounded with a "Get directions" button.
+- **Call Now** (dials +91 94644 19801) appears in:
+  - the header (an icon on mobile);
+  - the hero;
+  - the booking panel;
+  - the contact card;
+  - the footer;
+  - a floating pill at the bottom left.
+- **Floating WhatsApp** button at the bottom right, stacked above the chat bubble.
+- **New footer:**
+  - a 24X7 call-to-action strip;
+  - brand and tagline;
+  - social icons;
+  - quick links (they jump to sections, even from the FAQ page);
+  - services;
+  - contact details.
+- Sections fade in as they scroll into view. With reduced motion turned on, they appear without animation.
+- Removed: the GoDaddy placeholder texts ("...", "Add a description about this category", "Add a footnote if this applies to your business", "More").
+
+### Social links: owner action needed
+
+Paste your profile URLs into `SOCIAL_LINKS` in `src/data/site.js`:
+
+```js
+export const SOCIAL_LINKS = [
+  { name: 'Instagram', href: 'https://www.instagram.com/…' },
+  { name: 'Facebook',  href: 'https://www.facebook.com/…' },
+  { name: 'YouTube',   href: 'https://www.youtube.com/@…' },
+];
+```
+
+An icon appears in the footer only once its URL is filled in, so there are never dead links.
 
 ## Forms: backend configuration (required for live use)
 
@@ -58,7 +99,24 @@ Set the following in `.env`:
 
 There is also a hidden honeypot field, `_app_id` (the same name the live forms use), to block simple bots. The API rejects malformed or oversized bodies with a JSON error.
 
-## Verified (see the transcript / test scripts used during the build)
+## Verified for the redesign
+
+All 36 browser checks pass at 1440 px and 390 px:
+
+- Tabs: switching by mouse and keyboard; typed values are kept.
+- Validation on every form.
+- The 503 error message, with a call link.
+- Fleet filters, route search and "Show all".
+- Slideshow controls, the hours toggle and the directions link.
+- Call Now and WhatsApp links, and that the floating WhatsApp button doesn't overlap the chat bubble.
+- Footer section links from the FAQ page.
+- The mobile menu.
+- No sideways scrolling on mobile.
+- No hidden scroll-reveal content.
+
+On the production build, a round-trip booking was sent end to end through a local mail server. The success message appeared, and the email labels the Onward and Return legs separately. There are no console errors other than the expected 503 when SMTP isn't configured.
+
+## Verified for the original replica (before the redesign)
 
 - Pixel comparison against the live site at 1440, 1024, 768 and 390 px. Every text element on the home page lies within 0–6 px of its live position at all four widths. The FAQ and 404 pages are within 1 px at 1440.
 - No console errors and no failed requests on any page. The one exception is the deliberate 503 when a form is submitted without SMTP settings.
@@ -81,8 +139,11 @@ There is also a hidden honeypot field, `_app_id` (the same name the live forms u
 
 ## Known differences from the live site (intentional, documented)
 
+The redesign above changes everything below the hero. The notes below still apply.
+
+
 - The GoDaddy freemium ad bar and the "Powered by GoDaddy Airo" footer badge are not reproduced. The footer is therefore about 27 px shorter.
-- The live Google Maps widget is broken: it shows "Oops! Something went wrong". The rebuild shows a working keyless Google Maps embed of the same address, with the same "Get directions" button.
+- The live Google Maps widget is broken: it shows "Oops! Something went wrong". The rebuild shows a working keyless Google Maps embed of the same address, with a "Get directions" button.
 - The chat bubble opens a local "Contact Us" panel that sends through the same email API, instead of Re:amaze.
 - GoDaddy analytics are not included, so the cookie banner's Accept and Decline only record the visitor's choice.
 - Fleet images have alt text (the vehicle name). On the live site they have none.
@@ -93,6 +154,6 @@ There is also a hidden honeypot field, `_app_id` (the same name the live forms u
   - "We Announces …";
   - the Ludhiana route links "DELHI TO DELHI";
   - Abohar is numbered "22";
-  - "Add a footnote if this applies to your business".
+  - (the GoDaddy placeholder footnotes were removed in the redesign).
 
   All copy lives in `src/data/site.js` and can be corrected there.

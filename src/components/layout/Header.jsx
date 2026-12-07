@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import PromoBanner from './PromoBanner.jsx';
 import NavLinks from './NavLinks.jsx';
 import MobileDrawer from './MobileDrawer.jsx';
-import { HamburgerIcon } from '../ui/Icons.jsx';
-import { BUSINESS, LOGO } from '../../data/site.js';
+import { HamburgerIcon, PhoneIcon } from '../ui/Icons.jsx';
+import { BUSINESS, CALL_NOW, LOGO } from '../../data/site.js';
 import './header.css';
 
 function Logo() {
@@ -12,6 +12,18 @@ function Logo() {
     <Link to="/" className="site-logo" title={BUSINESS.name} aria-label={`${BUSINESS.name}, Main Page`}>
       <img src={LOGO.src} srcSet={LOGO.srcSet} alt={LOGO.alt} width="96" height="91" className="site-logo__img" />
     </Link>
+  );
+}
+
+function CallButton() {
+  return (
+    <a href={CALL_NOW.href} className="header-call" aria-label={`${CALL_NOW.label} ${CALL_NOW.number}`}>
+      <span className="header-call__icon"><PhoneIcon size={18} /></span>
+      <span className="header-call__text">
+        <small>{CALL_NOW.label}</small>
+        <strong>{CALL_NOW.number}</strong>
+      </span>
+    </a>
   );
 }
 
@@ -37,7 +49,7 @@ export default function Header({ children }) {
         <div className="site-header__top">
           <div className="site-header__side" />
           <div className="site-header__logo"><Logo /></div>
-          <div className="site-header__side site-header__side--end"><Phone /></div>
+          <div className="site-header__side site-header__side--end"><CallButton /></div>
         </div>
         <div className="site-header__navrow"><NavLinks /></div>
       </div>
@@ -59,7 +71,11 @@ export default function Header({ children }) {
             </button>
           </div>
           <div className="site-header__logo"><Logo /></div>
-          <div className="site-header__mside" />
+          <div className="site-header__mside site-header__mside--end">
+            <a href={CALL_NOW.href} className="header-call-icon" aria-label={`${CALL_NOW.label} ${CALL_NOW.number}`}>
+              <PhoneIcon size={20} />
+            </a>
+          </div>
         </div>
       </div>
       <MobileDrawer open={drawerOpen} onClose={close} />

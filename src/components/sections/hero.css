@@ -24,9 +24,9 @@
 }
 .hero__sub { margin-bottom: 16px; max-width: 750px; }
 .hero__sub p { font-size: var(--fs-md); line-height: 1.5; color: var(--c-hero-text); }
-.hero__cta { margin-top: 24px; width: 100%; }
+.hero__cta { margin-top: 24px; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .hero__btn { width: 100%; }
-.hero__btn:hover { background: var(--c-primary-hover-light); }
+.hero__btn.btn--primary:hover { background: var(--c-primary-hover-light); }
 @media (min-width: 768px) { .hero__btn { width: auto; } }
 @media (min-width: 1024px) {
   .hero { padding: 0 48px 48px; }

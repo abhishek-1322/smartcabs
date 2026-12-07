@@ -12,6 +12,7 @@ export const FORM_MESSAGES = {
 };
 
 // type: text | textarea | phone | email
+// group (optional): visual grouping in the booking card (trip | onward | return | contact)
 export const FORMS = {
   'one-way': {
     title: 'Get Fare',
@@ -19,12 +20,12 @@ export const FORMS = {
     submitLabel: 'Submit',
     successMessage: 'Thank you for applying! We look forward to getting to know you better.',
     fields: [
-      { name: 'from', label: 'From', type: 'text', required: true, column: 1 },
-      { name: 'to', label: 'To', type: 'text', required: true, column: 1 },
-      { name: 'dateTime', label: 'Date & Time', type: 'textarea', required: false, column: 1 },
-      { name: 'name', label: 'Name', type: 'text', required: true, column: 2 },
-      { name: 'phone', label: 'Phone', type: 'phone', required: true, column: 2 },
-      { name: 'email', label: 'Email', type: 'email', required: true, column: 2, replyTo: true },
+      { name: 'from', label: 'From', type: 'text', required: true, column: 1, group: 'trip' },
+      { name: 'to', label: 'To', type: 'text', required: true, column: 1, group: 'trip' },
+      { name: 'dateTime', label: 'Date & Time', type: 'textarea', required: false, column: 1, group: 'trip' },
+      { name: 'name', label: 'Name', type: 'text', required: true, column: 2, group: 'contact' },
+      { name: 'phone', label: 'Phone', type: 'phone', required: true, column: 2, group: 'contact' },
+      { name: 'email', label: 'Email', type: 'email', required: true, column: 2, replyTo: true, group: 'contact' },
     ],
   },
   'round-trip': {
@@ -33,15 +34,15 @@ export const FORMS = {
     submitLabel: 'Submit',
     successMessage: 'Thank you for applying! We look forward to getting to know you better.',
     fields: [
-      { name: 'from', label: 'From', type: 'text', required: true },
-      { name: 'to', label: 'To', type: 'text', required: true },
-      { name: 'dateTiming', label: 'Date & Timing', type: 'textarea', required: false },
-      { name: 'returnFrom', label: 'From', type: 'text', required: true },
-      { name: 'returnTo', label: 'To', type: 'text', required: true },
-      { name: 'returnDateTime', label: 'Date & Time', type: 'textarea', required: false },
-      { name: 'name', label: 'Name', type: 'text', required: true },
-      { name: 'phone', label: 'Phone', type: 'phone', required: true },
-      { name: 'email', label: 'Email', type: 'email', required: true, replyTo: true },
+      { name: 'from', label: 'From', type: 'text', required: true, group: 'onward' },
+      { name: 'to', label: 'To', type: 'text', required: true, group: 'onward' },
+      { name: 'dateTiming', label: 'Date & Timing', type: 'textarea', required: false, group: 'onward' },
+      { name: 'returnFrom', label: 'From', type: 'text', required: true, group: 'return' },
+      { name: 'returnTo', label: 'To', type: 'text', required: true, group: 'return' },
+      { name: 'returnDateTime', label: 'Date & Time', type: 'textarea', required: false, group: 'return' },
+      { name: 'name', label: 'Name', type: 'text', required: true, group: 'contact' },
+      { name: 'phone', label: 'Phone', type: 'phone', required: true, group: 'contact' },
+      { name: 'email', label: 'Email', type: 'email', required: true, replyTo: true, group: 'contact' },
     ],
   },
   contact: {
