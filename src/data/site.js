@@ -12,8 +12,8 @@ export const BUSINESS = {
   phoneSecondary: { label: '+917059223000', href: 'tel:+917059223000' },
   addressContact: 'Civil City, Ludhiana, PB 141001, India',
   addressFooter: 'Civil City, Ludhiana, Punjab, India',
-  directionsUrl: 'https://www.google.com/maps?daddr=Civil+City,+Ludhiana,+PB+141001,+India',
-  mapEmbedUrl: 'https://www.google.com/maps?q=Civil+City,+Ludhiana,+PB+141001,+India&z=14&output=embed',
+  directionsUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
+  mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
   contactPhone: { label: '+91 94644 19801', href: 'tel:+919464419801' },
   copyright: 'Copyright © 2026 Smart Cabs - All Rights Reserved.',
 };
