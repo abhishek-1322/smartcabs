@@ -88,7 +88,6 @@ export default function Footer() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/faq">FAQ</Link></li>
             <li><Link to="/#refund-policy">Refund Policy</Link></li>
-            <li><Link to="/photo-credits">Photo Credits</Link></li>
           </ul>
         </div>
       </div>

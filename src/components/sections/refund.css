@@ -1,3 +1,5 @@
+
+.refund { background: white;}
 .refund__hl { position: relative; white-space: nowrap; color: var(--c-nav); }
 .refund__hl::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: .08em; height: .28em; z-index: -1;

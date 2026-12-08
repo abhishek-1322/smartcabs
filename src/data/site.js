@@ -37,9 +37,9 @@ export const PROMO_TEXT = 'Get 20% off till 31st Oct, on your 1st RIDE!';
 
 export const HERO = {
   video: '/assets/video/hero-2288604438.mp4',
-  supTagline: 'Welcome',
+  supTagline: 'WELCOME TO SMART CABS',
   tagline: 'Your Personal Chauffeur,  Just a Tap Away',
-  subLines: ['All Over INDIA Service ', '+91 7059223000'],
+  subLines: ['All Over INDIA Service ', '+91 9464419801, +91 7059223000'],
   cta: { label: 'Book Reliable Taxi Service', to: '/' },
 };
 
@@ -343,8 +343,8 @@ const spot = (n, id) => ({
 
 export const ABOUT = {
   eyebrow: 'About Us',
-  title: 'Your Personal Chauffeur, Just a Tap Away',
-  intro: 'Smart Cabs is a taxi service based in Civil City, Ludhiana. We drive you anywhere in India – one way, round trip, on tour or to the airport – and we are available 24X7, just a Call/Text away.',
+  title: 'Every Destination, One Trusted Travel Partner.',
+  intro: 'Trusted by travellers since 2014, Smart Cabs is your go-to travel partner in Ludhiana for local rides, one-way journeys, round trips, airport transfers and outstation travel — backed by dependable 24/7 service.',
   image: { ...spot(1, '1695485106'), alt: 'Smart Cabs chauffeur helping a passenger with her luggage' },
   stats: [
     { value: '24X7', label: 'Available for bookings' },

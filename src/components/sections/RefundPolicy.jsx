@@ -14,7 +14,7 @@ const NOTES = [
 
 export default function RefundPolicy() {
   return (
-    <section className="sec sec--cream refund" id="refund-policy">
+    <section className="sec sec-white refund" id="refund-policy">
       <div className="container">
         <div className="sec-head reveal">
           <span className="sec-eyebrow">{REFUND.title}</span>
