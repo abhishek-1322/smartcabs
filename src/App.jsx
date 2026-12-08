@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx';
 import Faq from './pages/Faq.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
+import PhotoCredits from './pages/PhotoCredits.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Scroll to top on page change, or to the section in the hash (e.g. "/#fleet").
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/photo-credits" element={<PhotoCredits />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

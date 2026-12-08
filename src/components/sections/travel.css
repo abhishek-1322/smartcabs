@@ -139,7 +139,7 @@
   .place-card__name { font-size: 12px; }
 }
 
-/* CTA + credits */
+/* CTA */
 .travel__cta { display: flex; justify-content: center; margin-top: 44px; }
 .travel__cta-btn { padding: 20px 44px; font-size: 15px; box-shadow: 0 14px 30px rgba(214, 170, 40, .35); }
 .travel__cta-btn svg { transition: transform .25s; }
@@ -149,10 +149,6 @@
   .travel__cta-btn { width: 100%; max-width: 420px; padding: 18px 16px; font-size: 14px; letter-spacing: .08em; }
 }
 
-.travel__credits { max-width: 860px; margin: 28px auto 0; font-size: 12px; line-height: 1.6; color: var(--c-body); text-align: center; }
-.travel__credits summary { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
-.travel__credits ul { list-style: none; margin: 12px 0 0; padding: 0; text-align: left; columns: 2 280px; column-gap: 32px; overflow-wrap: anywhere; }
-.travel__credits a { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
   .airport-card, .airport-card img, .place-card, .place-card img { transition: none; }

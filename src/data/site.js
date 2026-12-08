@@ -96,7 +96,7 @@ export const FLEET = {
 
 // Our Services: four consolidated airport transfers + popular tourist places.
 // Cards open WhatsApp with a pre-filled enquiry (same booking channel as the fleet cards).
-// Photos: Wikimedia Commons, free licences; credits are shown in the section (see docs/ASSETS.md).
+// Photos: Wikimedia Commons, free licences; credits are on the /photo-credits page, linked from the footer (see docs/ASSETS.md).
 const photo = (file) => ({
   src: `${IMG}/${file}-800.jpg`,
   srcSet: `${IMG}/${file}-400.jpg 400w, ${IMG}/${file}-800.jpg 800w, ${IMG}/${file}-1600.jpg 1600w`,

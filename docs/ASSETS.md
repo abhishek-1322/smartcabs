@@ -65,7 +65,7 @@ All three are SIL Open Font License fonts. The live theme also lists Lato in its
 
 These are free-licence photos from Wikimedia Commons, kept in `public/assets/images/airports/` and `public/assets/images/destinations/`. Each one was taken from a high-resolution source: the original, or Commons' 3840px rendition, at least 1706px wide after cropping. It was centre-cropped to 4:3, given a light contrast, colour and sharpening pass, and saved at 1600, 800 and 400 px wide (JPEG, quality 84 / 84 / 80). The browser picks the size the screen needs through `srcset`.
 
-Credits are shown on the page under "Photo credits", as CC BY and CC BY-SA require. If you replace a photo, update its `credit` in `TRAVEL` (`src/data/site.js`).
+Credits are shown on the "Photo Credits" page (`/photo-credits`, linked in the footer bottom row), as CC BY and CC BY-SA require. If you replace a photo, update its `credit` in `TRAVEL` (`src/data/site.js`).
 
 | Files | Source | Author | Licence |
 |---|---|---|---|

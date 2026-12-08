@@ -59,7 +59,7 @@ The header, hero, colours, fonts and images are unchanged from the original site
   - Every card opens WhatsApp with a pre-filled enquiry for that airport or destination. This is the same booking channel the fleet cards use.
   - "Book Your Ride Today" scrolls to the booking form.
   - The footer links "Airport Transfers" (`/#services`) and "Tourist Places" (`/#tourist-places`) replace "Delhi Airport Pricing".
-  - Edit the cards in `TRAVEL` in `src/data/site.js`. Each photo's credit is listed under "Photo credits" in the section, and in `docs/ASSETS.md`.
+  - Edit the cards in `TRAVEL` in `src/data/site.js`. Each photo's credit is listed on the "Photo Credits" page (`/photo-credits`, linked from the footer; the link was taken out of the section at the owner's request), and in `docs/ASSETS.md`.
 - **Countdown, refund policy and contact:** rebuilt as cards. The refund wording is unchanged. The contact form is always visible, and the map is rounded with a "Get directions" button.
 - **Call Now** (dials +91 94644 19801) appears in:
   - the header (an icon on mobile);
@@ -155,7 +155,7 @@ All 99 site checks, 20 About-page checks and 26 Contact-page checks pass at 1440
 - Validation on every form.
 - The 503 error message, with a call link.
 - Fleet filters.
-- The Our Services section: card names, order and WhatsApp links; all 14 photos load; cards per row at each width; images use `object-fit: cover`; no clipped text; the mobile CTA is full width; no card overflows; the CTA scrolls to the booking form; photo credits.
+- The Our Services section: card names, order and WhatsApp links; all 14 photos load; cards per row at each width; images use `object-fit: cover`; no clipped text; the mobile CTA is full width; no card overflows; the CTA scrolls to the booking form; no credits link in the section; the /photo-credits page lists all 14 credits.
 - Slideshow controls, the hours toggle and the directions link.
 - Call Now and WhatsApp links, and that the floating WhatsApp and Call Now buttons sit at the bottom corners with no chat bubble.
 - Footer section links from the FAQ page.

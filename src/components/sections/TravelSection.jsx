@@ -53,7 +53,6 @@ function PanelHead({ icon, title, subtitle, id }) {
 
 export default function TravelSection() {
   const { airports, places } = TRAVEL;
-  const credits = [...airports.items, ...places.items];
   return (
     <section className="sec travel" id="services">
       <svg className="travel__deco travel__deco--plane" viewBox="0 0 320 200" aria-hidden="true">
@@ -97,18 +96,6 @@ export default function TravelSection() {
             {TRAVEL.cta.label} <ArrowRightIcon size={20} />
           </a>
         </div>
-
-        <details className="travel__credits">
-          <summary>Photo credits</summary>
-          <ul>
-            {credits.map((c) => (
-              <li key={c.slug}>
-                {c.name}: <a href={c.credit.source} target="_blank" rel="noopener noreferrer">photo</a> by {c.credit.author},{' '}
-                <a href={c.credit.licenseUrl} target="_blank" rel="noopener noreferrer license">{c.credit.license}</a>, via Wikimedia Commons (cropped)
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
     </section>
   );

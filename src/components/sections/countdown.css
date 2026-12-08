@@ -1,4 +1,4 @@
-.countdown-wrap { padding-top: 0; }
+/* Equal space above and below so the banner sits centred in its white band */
 .countdown {
   position: relative; overflow: hidden; border-radius: 24px; padding: 56px 24px;
   background: var(--c-dark); text-align: center; box-shadow: 0 24px 50px rgba(0, 0, 0, .18);
