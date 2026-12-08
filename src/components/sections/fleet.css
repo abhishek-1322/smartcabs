@@ -40,3 +40,5 @@
 .fleet-card__cta svg { color: var(--c-whatsapp-dark); transition: color .25s; flex: none; }
 .fleet-card__cta:hover { background: var(--c-whatsapp); color: #fff; }
 .fleet-card__cta:hover svg { color: #fff; }
+
+@media (max-width: 767px) { .fleet-card__title { font-size: 20px; } }

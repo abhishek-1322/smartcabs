@@ -1,6 +1,6 @@
-/* Floating WhatsApp – stacked above the chat bubble (chat: bottom 22px, 58px tall) */
+/* Floating WhatsApp – bottom right */
 .float-wa {
-  position: fixed; right: 22px; bottom: 92px; z-index: 10000;
+  position: fixed; right: 22px; bottom: 22px; z-index: 10000;
   width: 58px; height: 58px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: var(--c-whatsapp); color: #fff;

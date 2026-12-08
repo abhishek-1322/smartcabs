@@ -64,3 +64,5 @@
 .footer-bottom__links { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
 .footer-bottom__links a { transition: color .2s; }
 .footer-bottom__links a:hover { color: var(--c-primary); }
+
+@media (max-width: 767px) { .footer-brand__logo span { font-size: 22px; } }

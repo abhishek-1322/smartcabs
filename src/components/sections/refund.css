@@ -14,3 +14,5 @@
 .refund-card__list li { display: flex; gap: 12px; font-size: var(--fs-md); line-height: 1.6; color: var(--c-body-2); }
 .refund-card__check { flex: none; margin-top: 2px; color: rgb(46, 160, 67); }
 .refund-card__dot { flex: none; width: 8px; height: 8px; margin: 9px 6px 0; border-radius: 50%; background: var(--c-primary); }
+
+@media (max-width: 767px) { .refund-card__head h3 { font-size: 20px; } }

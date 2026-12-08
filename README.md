@@ -36,7 +36,7 @@ src/
     widgets/       SitePopup, CookieBanner, ChatWidget, FloatingActions (WhatsApp + Call Now)
     ui/            Icons (SVGs copied from the live site), Marquee
   hooks/           useEnquiryForm, useCountdown, usePageMeta, useFadeIn, useReveal
-  pages/           Home, About, Faq (hash routes #/category/question), NotFound
+  pages/           Home, About, Contact, Faq (hash routes #/category/question), NotFound
   styles/          global.css (fonts, tokens, breakpoints, type scale, buttons)
 public/            assets (images, video, fonts), manifest, robots.txt, sitemap.xml
 ```
@@ -68,7 +68,7 @@ The header, hero, colours, fonts and images are unchanged from the original site
   - the contact card;
   - the footer;
   - a floating pill at the bottom left.
-- **Floating WhatsApp** button at the bottom right, stacked above the chat bubble.
+- **Floating buttons:** WhatsApp at the bottom right and Call Now at the bottom left. These are the only floating buttons: the "Contact Us" chat bubble was removed at the owner's request (December 2026). Visitors use WhatsApp, Call Now or the Contact form instead.
 - **New footer:**
   - a 24X7 call-to-action strip;
   - brand and tagline;
@@ -94,6 +94,25 @@ The header, hero, colours, fonts and images are unchanged from the original site
     - a call-to-action band with Book, Call and WhatsApp.
   - All text restates information already on the site. No founding year, customer numbers or team details were invented. Add your own story in `ABOUT` (`src/data/site.js`).
   - The page has its own title, description and canonical tag (`src/data/seo.js`) and is listed in `public/sitemap.xml`.
+- **Contact Us page** (`/contact`, added December 2026):
+  - In the menu (Home | About Us | Contact Us | FAQ), the mobile drawer and the footer. The footer "Contact Us" link now opens this page; the home page keeps its own contact section.
+  - Contents:
+    - a dark intro with Call Now / WhatsApp buttons;
+    - four contact cards: both phone numbers, WhatsApp chat, address with directions, and 24X7 hours;
+    - the "Drop us a line!" form (the existing `contact` form and email API, so it shows the same honest error until SMTP is configured);
+    - quick links to booking, airport transfers, tour packages and the FAQ;
+    - an emergency call card;
+    - the map with a directions card.
+  - Only contact details already on the site are used. The site has no business email address, so none is shown.
+  - Own title, description and canonical tag; listed in the sitemap.
+- **Mobile heading sizes** (December 2026): below 768 px, section headings are 26 px (24 px under 375 px), the home hero title is 32 px (28 px), and card headings are 20–22 px. The shared sizes are set once in `src/styles/global.css` (`--fs-lg`, `--fs-xl`, `--fs-xxl`); page titles that use `clamp()` have matching minimums. Tablet and desktop sizes are unchanged.
+- **Navigation bar** (redesigned December 2026):
+  - It stays pinned to the top while scrolling. Once you scroll, it gets a frosted white background, a shadow and a smaller logo. Its height stays the same, so the page never jumps.
+  - Desktop (1025 px and up): logo with the "Smart Cabs" name, the menu as a centred pill bar (the current page is dark with gold text), and the Call Now pill.
+  - Tablet and mobile (1024 px and below): only the menu button and the logo with the name. There are no call or WhatsApp buttons in the bar; those are in the slide-in menu and the floating buttons.
+  - The mobile menu slides in from the left over a dark backdrop. It has the logo, the page links, Call Now / WhatsApp buttons and the address, and closes with ✕, Esc, or a tap on the backdrop.
+  - The home hero now renders below the header instead of inside it, so the bar can stay pinned.
+  - Section links (for example "/#fleet" from another page) land 15 px below the bar. `ScrollManager` ignores the sections' temporary fade-in offset, and `scroll-padding-top` leaves room for the bar.
 - Sections fade in as they scroll into view. With reduced motion turned on, they appear without animation.
 - Removed: the GoDaddy placeholder texts ("...", "Add a description about this category", "Add a footnote if this applies to your business", "More").
 
@@ -130,7 +149,7 @@ There is also a hidden honeypot field, `_app_id` (the same name the live forms u
 
 ## Verified for the redesign
 
-All 83 site checks pass at 1440, 1024, 768, 425, 390, 375 and 320 px (the same suite covers the FAQ):
+All 99 site checks, 20 About-page checks and 26 Contact-page checks pass at 1440, 1024, 768, 425, 390, 375 and 320 px (the same suite covers the FAQ):
 
 - Tabs: switching by mouse and keyboard; typed values are kept.
 - Validation on every form.
@@ -138,7 +157,7 @@ All 83 site checks pass at 1440, 1024, 768, 425, 390, 375 and 320 px (the same s
 - Fleet filters.
 - The Our Services section: card names, order and WhatsApp links; all 14 photos load; cards per row at each width; images use `object-fit: cover`; no clipped text; the mobile CTA is full width; no card overflows; the CTA scrolls to the booking form; photo credits.
 - Slideshow controls, the hours toggle and the directions link.
-- Call Now and WhatsApp links, and that the floating WhatsApp button doesn't overlap the chat bubble.
+- Call Now and WhatsApp links, and that the floating WhatsApp and Call Now buttons sit at the bottom corners with no chat bubble.
 - Footer section links from the FAQ page.
 - The mobile menu.
 - No sideways scrolling on mobile.
@@ -174,7 +193,7 @@ The redesign above changes everything below the hero. The notes below still appl
 
 - The GoDaddy freemium ad bar and the "Powered by GoDaddy Airo" footer badge are not reproduced. The footer is therefore about 27 px shorter.
 - The live Google Maps widget is broken: it shows "Oops! Something went wrong". The rebuild shows a working keyless Google Maps embed of the same address, with a "Get directions" button.
-- The chat bubble opens a local "Contact Us" panel that sends through the same email API, instead of Re:amaze.
+- The live site's Re:amaze chat bubble is not included. It was first rebuilt as a local "Contact Us" panel, then removed at the owner's request. The `message` form went with it, so `/api/forms/message` now returns 404.
 - GoDaddy analytics are not included, so the cookie banner's Accept and Decline only record the visitor's choice.
 - Fleet images have alt text (the vehicle name). On the live site they have none.
 - The countdown is past its end date (30 Nov 2026), so it shows the live "complete" state ("Here is the WINNER / will be announced soon"). To start a new countdown, change `COUNTDOWN.startDate` and `endDate` in `src/data/site.js`.

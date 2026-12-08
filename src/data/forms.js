@@ -56,18 +56,6 @@ export const FORMS = {
       { name: 'message', label: 'Message', type: 'textarea', required: false },
     ],
   },
-  message: {
-    title: 'Contact Us',
-    subject: 'Website message',
-    submitLabel: 'Send',
-    successMessage: "Thanks for the message. We'll get back to you as soon as we can.",
-    fields: [
-      { name: 'name', label: 'Name', type: 'text', required: true },
-      { name: 'phone', label: 'Mobile', type: 'phone', required: true },
-      { name: 'email', label: 'Email', type: 'email', required: true, replyTo: true },
-      { name: 'message', label: 'How can we help?', type: 'textarea', required: true },
-    ],
-  },
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

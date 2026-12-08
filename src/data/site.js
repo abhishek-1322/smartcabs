@@ -21,6 +21,7 @@ export const BUSINESS = {
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
+  { label: 'Contact Us', to: '/contact' },
   { label: 'FAQ', to: '/faq' },
 ];
 
@@ -203,10 +204,6 @@ export const COOKIE_BANNER = {
   acceptCookie: 'cookie_terms_accepted',
 };
 
-export const CHAT = {
-  title: 'Contact Us',
-  subtitle: "We'll respond as soon as we can.",
-};
 
 export const FAQ = {
   title: 'Frequently Asked Questions',
@@ -329,7 +326,7 @@ export const FOOTER = {
     { label: 'Airport Transfers', to: '/#services' },
     { label: 'Tourist Places', to: '/#tourist-places' },
     { label: 'About Us', to: '/about' },
-    { label: 'Contact Us', to: '/#contact-us' },
+    { label: 'Contact Us', to: '/contact' },
     { label: 'FAQ', to: '/faq' },
   ],
   services: ['One Way Service', 'Round-Trip & Up-Down', 'Tour Packages', 'Delhi Airport Transfers'],
@@ -382,4 +379,22 @@ export const ABOUT = {
     text: 'Book online, call us, or send a WhatsApp message – we are just a Call/Text away.',
     book: { label: 'Book a Ride', to: '/#booking' },
   },
+};
+
+/* ---------- Contact Us page ----------
+   Uses only the contact details already published on this site. */
+export const CONTACT_PAGE = {
+  eyebrow: 'Contact Us',
+  title: 'We are just a Call/Text away',
+  intro: 'Call, WhatsApp or write to Smart Cabs for bookings, fares and trip enquiries. We are available 24X7 and respond within 2 mins.',
+  emergency: 'If there is any Emergency, we suggest you to make a call',
+  formTitle: 'Drop us a line!',
+  formText: 'Send us your question or trip details and we will get back to you.',
+  quickTitle: 'Looking to book?',
+  quick: [
+    { icon: 'navigation', label: 'One Way & Round-Trip fare', to: '/#booking' },
+    { icon: 'plane', label: 'Airport transfers', to: '/#airport-transfers' },
+    { icon: 'pin', label: 'Tour packages', to: '/#tourist-places' },
+    { icon: 'info', label: 'Frequently asked questions', to: '/faq' },
+  ],
 };

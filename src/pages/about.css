@@ -8,7 +8,7 @@
 .about-hero__grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 1024px) { .about-hero__grid { grid-template-columns: 1fr 1fr; gap: 64px; padding-top: 32px; } }
 .about-hero__eyebrow::after { display: none; }
-.about-hero__title { margin: 14px 0 18px; font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); line-height: 1.12; color: var(--c-ink-2); }
+.about-hero__title { margin: 14px 0 18px; font-family: var(--font-display); font-size: clamp(26px, 5vw, 52px); line-height: 1.12; color: var(--c-ink-2); }
 .about-hero__intro { max-width: 560px; font-size: 18px; line-height: 1.7; color: var(--c-body); }
 .about-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .about-hero__address { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 15px; color: var(--c-body); }
@@ -33,7 +33,7 @@
 @media (min-width: 768px) { .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 36px 24px; } }
 .about-stats li + li { position: relative; }
 @media (min-width: 768px) { .about-stats li + li::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: rgba(255, 255, 255, .12); } }
-.about-stats strong { display: block; font-family: var(--font-display); font-size: clamp(30px, 4vw, 42px); line-height: 1.1; color: var(--c-primary); }
+.about-stats strong { display: block; font-family: var(--font-display); font-size: clamp(24px, 4vw, 42px); line-height: 1.1; color: var(--c-primary); }
 .about-stats span { display: block; margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, .75); }
 
 /* Story */
@@ -77,7 +77,7 @@
   box-shadow: 0 20px 40px rgba(214, 170, 40, .3);
 }
 @media (min-width: 768px) { .about-cta { padding: 44px 48px; } }
-.about-cta h2 { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; color: var(--c-ink-2); }
+.about-cta h2 { font-family: var(--font-display); font-size: clamp(22px, 3.4vw, 36px); line-height: 1.2; color: var(--c-ink-2); }
 .about-cta p { margin-top: 8px; max-width: 520px; font-size: var(--fs-md); color: var(--c-on-primary-body); }
 .about-cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .about-cta__book, .about-cta__call { background: var(--c-dark); color: #fff; }

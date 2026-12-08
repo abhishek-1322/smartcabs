@@ -26,6 +26,13 @@ export const PAGE_META = {
     canonical: `${SITE_URL}/about`,
     ogDescription: 'All Over INDIA Service \n+91 7059223000',
   },
+  '/contact': {
+    title: 'Contact Us | Smart Cabs',
+    description:
+      'Contact Smart Cabs, Civil City, Ludhiana – call +91 94644 19801 or +91 70592 23000, WhatsApp us, or send a message. Available 24X7 for taxi bookings, airport transfers and tours.',
+    canonical: `${SITE_URL}/contact`,
+    ogDescription: 'All Over INDIA Service \n+91 7059223000',
+  },
   notFound: {
     title: 'Smart Cabs',
     description: null,

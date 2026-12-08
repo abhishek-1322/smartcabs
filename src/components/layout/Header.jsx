@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PromoBanner from './PromoBanner.jsx';
 import NavLinks from './NavLinks.jsx';
@@ -7,10 +7,14 @@ import { HamburgerIcon, PhoneIcon } from '../ui/Icons.jsx';
 import { BUSINESS, CALL_NOW, LOGO } from '../../data/site.js';
 import './header.css';
 
-function Logo() {
+export function Logo({ compact = false }) {
   return (
-    <Link to="/" className="site-logo" title={BUSINESS.name} aria-label={`${BUSINESS.name}, Main Page`}>
+    <Link to="/" className={`site-logo${compact ? ' site-logo--compact' : ''}`} title={BUSINESS.name} aria-label={`${BUSINESS.name}, Main Page`}>
       <img src={LOGO.src} srcSet={LOGO.srcSet} alt={LOGO.alt} width="96" height="91" className="site-logo__img" />
+      <span className="site-logo__text">
+        <span className="site-logo__name">{BUSINESS.name}</span>
+        <span className="site-logo__tag">All Over India Service</span>
+      </span>
     </Link>
   );
 }
@@ -27,60 +31,45 @@ function CallButton() {
   );
 }
 
-function Phone() {
-  return (
-    <p className="site-phone">
-      <a href={BUSINESS.phonePrimary.href}>{BUSINESS.phonePrimary.label}</a>
-    </p>
-  );
-}
-
-/** Site header. `children` (the home hero) renders inside the same white header section. */
-export default function Header({ children }) {
+/** Promo banner (scrolls away) + sticky navigation bar. */
+export default function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const close = useCallback(() => setDrawerOpen(false), []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="site-header">
+    <>
       <PromoBanner />
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="container site-header__bar">
+          <button
+            type="button"
+            className="site-header__hamburger"
+            aria-label="Open site navigation"
+            aria-expanded={drawerOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setDrawerOpen(true)}
+          >
+            <HamburgerIcon width="24" height="24" />
+          </button>
 
-      {/* Desktop (≥1024px) */}
-      <div className="site-header__desktop container container--header">
-        <div className="site-header__top">
-          <div className="site-header__side" />
-          <div className="site-header__logo"><Logo /></div>
-          <div className="site-header__side site-header__side--end"><CallButton /></div>
-        </div>
-        <div className="site-header__navrow"><NavLinks /></div>
-      </div>
+          <Logo />
 
-      {/* Mobile & tablet (<1024px) */}
-      <div className="site-header__mobile container">
-        <div className="site-header__mphone"><Phone /></div>
-        <div className="site-header__mrow">
-          <div className="site-header__mside">
-            <button
-              type="button"
-              className="site-header__hamburger"
-              aria-label="Hamburger Site Navigation Icon"
-              aria-expanded={drawerOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setDrawerOpen(true)}
-            >
-              <HamburgerIcon width="40" height="40" />
-            </button>
-          </div>
-          <div className="site-header__logo"><Logo /></div>
-          <div className="site-header__mside site-header__mside--end">
-            <a href={CALL_NOW.href} className="header-call-icon" aria-label={`${CALL_NOW.label} ${CALL_NOW.number}`}>
-              <PhoneIcon size={20} />
-            </a>
+          <div className="site-header__nav"><NavLinks /></div>
+
+          <div className="site-header__actions">
+            <CallButton />
           </div>
         </div>
-      </div>
+      </header>
       <MobileDrawer open={drawerOpen} onClose={close} />
-
-      {children}
-    </header>
+    </>
   );
 }

@@ -40,3 +40,5 @@
 }
 .spotlight__dot.is-active { width: 28px; background: var(--c-primary); }
 @media (prefers-reduced-motion: reduce) { .spotlight__img { transition: opacity .3s; transform: none; } }
+
+@media (max-width: 767px) { .spotlight__label { font-size: 26px; } }
