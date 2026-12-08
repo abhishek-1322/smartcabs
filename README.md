@@ -31,12 +31,12 @@ src/
   data/            all copy, links, form definitions, SEO meta (verbatim from the live site)
   components/
     layout/        PromoBanner, Header (+ mobile drawer), Footer, Layout
-    sections/      Hero, Booking (One Way / Round-Trip tabs), Fleet, Spotlight, Routes, Countdown, Refund, Contact
+    sections/      Hero, Booking (One Way / Round-Trip tabs), Fleet, Spotlight, Travel (airports + tourist places), Countdown, Refund, Contact
     forms/         EnquiryForm, floating-label FormField, reCAPTCHA notice
     widgets/       SitePopup, CookieBanner, ChatWidget, FloatingActions (WhatsApp + Call Now)
     ui/            Icons (SVGs copied from the live site), Marquee
   hooks/           useEnquiryForm, useCountdown, usePageMeta, useFadeIn, useReveal
-  pages/           Home, Faq (hash routes #/category/question), NotFound
+  pages/           Home, About, Faq (hash routes #/category/question), NotFound
   styles/          global.css (fonts, tokens, breakpoints, type scale, buttons)
 public/            assets (images, video, fonts), manifest, robots.txt, sitemap.xml
 ```
@@ -48,7 +48,18 @@ The header, hero, colours, fonts and images are unchanged from the original site
 - **Booking:** One Way and Round-Trip are one card with animated tabs. You can switch with the mouse or the arrow keys, and the form keeps its values. Fields are grouped (Trip details / Onward / Return / Your details). Next to the card is a dark panel with the key facts and Call Now / WhatsApp buttons.
 - **Our Fleets:** cards with category badges, image zoom on hover, and filter chips (All / Luxury / Premium / Economic / Group Travel).
 - **Tour Packages:** the slideshow has arrows and dots, and pauses on hover.
-- **To Delhi Airport:** route cards with a city search box. The first 9 routes are shown, with a "Show all 32 routes" button.
+- **Our Services – "Your Travel, Our Priority"** (replaced the 32-route "To Delhi Airport" list, December 2026):
+  - **Airport Transfers:** four cards with an airport photo. They cover Delhi, Chandigarh, Amritsar and Halwara airports, each "All Punjab to … & Vice Versa".
+  - **Popular Tourist Places:** ten photo cards, in this order: Kashmir, Manali, Chandigarh, Rishikesh, Mussoorie, Shimla, Dharamshala, Dalhousie, Jaipur, Amritsar.
+  - **Responsive layout** (follows the owner's desktop / tablet / mobile reference):
+    - Desktop (1025 px and up): airports 4 per row (photo on top, text and arrow below); places 5 per row.
+    - Tablet (768–1024 px): airports 2 per row; places 3 per row, with the 10th place shown as a full-width banner so the grid has no gaps.
+    - Mobile (320–767 px): airports 2 per row; places 2 per row. Cards, headings and spacing are smaller, and the CTA button is full width.
+    - Hover lift and zoom apply only on devices with a mouse. Touch screens get a press effect instead.
+  - Every card opens WhatsApp with a pre-filled enquiry for that airport or destination. This is the same booking channel the fleet cards use.
+  - "Book Your Ride Today" scrolls to the booking form.
+  - The footer links "Airport Transfers" (`/#services`) and "Tourist Places" (`/#tourist-places`) replace "Delhi Airport Pricing".
+  - Edit the cards in `TRAVEL` in `src/data/site.js`. Each photo's credit is listed under "Photo credits" in the section, and in `docs/ASSETS.md`.
 - **Countdown, refund policy and contact:** rebuilt as cards. The refund wording is unchanged. The contact form is always visible, and the map is rounded with a "Get directions" button.
 - **Call Now** (dials +91 94644 19801) appears in:
   - the header (an icon on mobile);
@@ -72,6 +83,17 @@ The header, hero, colours, fonts and images are unchanged from the original site
   - a "Still have questions?" card with Call Now / WhatsApp.
 
   The original links (`/faq#/per-km-scheme` and `/faq#/per-km-scheme/per-km-available`) still work: they open that category or answer. The FAQ now has 16 questions in 6 categories. Each new answer restates information already on the site (services, airports, fleet, routes, refund policy, lucky draw, response time). The original "Per km available" answer is kept word for word. Edit or add questions in `FAQ` in `src/data/site.js`.
+- **About Us page** (`/about`, added December 2026):
+  - Linked from the header menu (Home | About Us | FAQ), the mobile drawer and the footer.
+  - Contents:
+    - an intro with Book a Ride / Call Now buttons;
+    - a key-facts strip (24X7, 2-min response, 8 vehicle types, 4 airports);
+    - a "Who we are" section;
+    - service cards that link to the matching home-page sections;
+    - six "Why choose us" points;
+    - a call-to-action band with Book, Call and WhatsApp.
+  - All text restates information already on the site. No founding year, customer numbers or team details were invented. Add your own story in `ABOUT` (`src/data/site.js`).
+  - The page has its own title, description and canonical tag (`src/data/seo.js`) and is listed in `public/sitemap.xml`.
 - Sections fade in as they scroll into view. With reduced motion turned on, they appear without animation.
 - Removed: the GoDaddy placeholder texts ("...", "Add a description about this category", "Add a footnote if this applies to your business", "More").
 
@@ -108,12 +130,13 @@ There is also a hidden honeypot field, `_app_id` (the same name the live forms u
 
 ## Verified for the redesign
 
-All 35 site checks and 12 FAQ-page checks pass at 1440 px and 390 px:
+All 83 site checks pass at 1440, 1024, 768, 425, 390, 375 and 320 px (the same suite covers the FAQ):
 
 - Tabs: switching by mouse and keyboard; typed values are kept.
 - Validation on every form.
 - The 503 error message, with a call link.
-- Fleet filters, route search and "Show all".
+- Fleet filters.
+- The Our Services section: card names, order and WhatsApp links; all 14 photos load; cards per row at each width; images use `object-fit: cover`; no clipped text; the mobile CTA is full width; no card overflows; the CTA scrolls to the booking form; photo credits.
 - Slideshow controls, the hours toggle and the directions link.
 - Call Now and WhatsApp links, and that the floating WhatsApp button doesn't overlap the chat bubble.
 - Footer section links from the FAQ page.
@@ -159,8 +182,7 @@ The redesign above changes everything below the hero. The notes below still appl
   - "Get Fair";
   - "Swift Dezire";
   - "We Announces …";
-  - the Ludhiana route links "DELHI TO DELHI";
-  - Abohar is numbered "22";
+  - (the "DELHI TO DELHI" route link and duplicate route numbers went away with the route list);
   - (the GoDaddy placeholder footnotes were removed in the redesign).
 
   All copy lives in `src/data/site.js` and can be corrected there.

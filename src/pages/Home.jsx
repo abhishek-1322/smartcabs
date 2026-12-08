@@ -6,7 +6,7 @@ import FleetSection from '../components/sections/FleetSection.jsx';
 import CountdownBanner from '../components/sections/CountdownBanner.jsx';
 import RefundPolicy from '../components/sections/RefundPolicy.jsx';
 import ContactSection from '../components/sections/ContactSection.jsx';
-import RoutesSection from '../components/sections/RoutesSection.jsx';
+import TravelSection from '../components/sections/TravelSection.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
       <BookingSection />
       <FleetSection />
       <Spotlight />
-      <RoutesSection />
+      <TravelSection />
       <CountdownBanner />
       <RefundPolicy />
       <ContactSection />

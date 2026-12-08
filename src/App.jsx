@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import Faq from './pages/Faq.jsx';
+import About from './pages/About.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // Scroll to top on page change, or to the section in the hash (e.g. "/#fleet").
@@ -25,6 +26,7 @@ export default function App() {
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

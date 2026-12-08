@@ -1,0 +1,159 @@
+/* ---------- Our Services: airport transfers + tourist places ---------- */
+.travel {
+  position: relative; overflow: hidden; padding-bottom: calc(var(--section-y) + 40px);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(235, 210, 109, .28), transparent 38%),
+    linear-gradient(180deg, #fffaf0 0%, var(--c-cream) 100%);
+}
+.travel__inner { position: relative; z-index: 1; }
+
+/* Decorations (reference: plane + dashed path, hills, golden wave) */
+.travel__deco { position: absolute; pointer-events: none; }
+.travel__deco--plane { top: 24px; right: 4%; width: 260px; color: rgba(214, 170, 40, .55); }
+.travel__deco--hills { top: 120px; right: 0; width: 360px; height: 120px; color: rgba(235, 210, 109, .22); }
+.travel__deco--wave { left: 0; bottom: 0; width: 100%; height: 110px; color: rgba(235, 210, 109, .55); }
+@media (max-width: 1199px) {
+  .travel__deco--plane { width: 150px; top: 6px; right: -16px; opacity: .55; }
+  .travel__deco--hills { display: none; }
+}
+@media (max-width: 767px) { .travel__deco--wave { height: 60px; } }
+
+.travel__panels { display: grid; gap: 40px; }
+
+/* Panel heading: icon + title on a soft golden band (per reference) */
+.travel-panel__head {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 22px; padding: 6px;
+  border-radius: 999px 24px 24px 999px;
+  background: linear-gradient(90deg, rgba(235, 210, 109, .38) 0%, rgba(235, 210, 109, .12) 55%, transparent 100%);
+}
+.travel-panel__icon {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--c-primary); color: var(--c-ink-2); box-shadow: 0 0 0 6px rgba(255, 255, 255, .7), 0 6px 16px rgba(214, 170, 40, .35);
+}
+.travel-panel__title { font-family: var(--font-display); font-size: 30px; line-height: 1.15; color: var(--c-ink-2); }
+.travel-panel__sub { margin-top: 4px; font-size: var(--fs-md); line-height: 1.45; color: var(--c-body); }
+
+/* Grids
+   Desktop (>=1025px): airports 4 columns, places 5 columns
+   Tablet (768-1024px): airports 2 columns, places 3 columns
+   Mobile (<=767px):    airports 2 columns, places 2 columns */
+.airport-grid, .place-grid { list-style: none; margin: 0; padding: 0; display: grid; }
+.airport-grid li, .place-grid li { min-width: 0; }
+.airport-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.place-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+
+/* Airport cards: photo on top, route text + arrow below */
+.airport-card {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border-radius: 18px; background: #fff; border: 1px solid rgba(0, 0, 0, .05);
+  box-shadow: 0 8px 22px rgba(31, 27, 12, .08);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.airport-card__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--c-cream); }
+.airport-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.airport-card__foot { flex: 1; display: flex; align-items: center; gap: 10px; padding: 16px 16px 18px; }
+.airport-card__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.airport-card__pre { font-size: 15px; color: var(--c-ink-3); }
+.airport-card__name { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--c-ink-2); }
+.airport-card__post { margin-top: 4px; font-size: 14px; color: var(--c-body); }
+.airport-card__arrow {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--c-primary); color: var(--c-ink-2); transition: background .3s, color .3s, transform .3s;
+}
+
+/* Tourist place cards: photo with name pill */
+.place-card {
+  position: relative; display: block; aspect-ratio: 4 / 3.2; overflow: hidden; border-radius: 16px;
+  background: var(--c-cream); box-shadow: 0 6px 18px rgba(31, 27, 12, .1);
+  transition: transform .3s, box-shadow .3s; -webkit-tap-highlight-color: transparent;
+}
+.place-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.place-card::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .35)); }
+.place-card__name {
+  position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px;
+  border-radius: 12px; background: rgba(255, 255, 255, .95); color: var(--c-ink-2);
+  font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12); transition: background .3s;
+}
+.place-card__name svg { flex: none; color: var(--c-ink-2); }
+
+/* Hover effects only on devices with a real pointer; touch gets a press state instead */
+@media (hover: hover) and (pointer: fine) {
+  .airport-card:hover { transform: translateY(-5px); border-color: rgba(235, 210, 109, .9); box-shadow: 0 18px 34px rgba(31, 27, 12, .15); }
+  .airport-card:hover img { transform: scale(1.07); }
+  .airport-card:hover .airport-card__arrow { background: var(--c-ink-2); color: var(--c-primary); transform: translateX(3px); }
+  .place-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(31, 27, 12, .2); }
+  .place-card:hover img { transform: scale(1.1); }
+  .place-card:hover .place-card__name { background: var(--c-primary); }
+}
+.airport-card:focus-visible, .place-card:focus-visible { outline: 3px solid var(--c-ink-2); outline-offset: 3px; }
+.airport-card:active, .place-card:active { transform: scale(.97); }
+.place-card:active .place-card__name, .airport-card:active .airport-card__arrow { background: var(--c-primary); }
+
+/* ---------- Tablet: 768px – 1024px ---------- */
+@media (max-width: 1024px) {
+  .travel__panels { gap: 32px; }
+  .travel-panel__sub { display: none; }
+  .travel-panel__head { gap: 14px; margin-bottom: 18px; }
+  .travel-panel__icon { width: 48px; height: 48px; }
+  .travel-panel__icon svg { width: 24px; height: 24px; }
+  .travel-panel__title { font-size: 26px; }
+  .airport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .place-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  /* 10 places in 3 columns: the last one becomes a wide banner instead of leaving two gaps */
+  .place-grid li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .place-grid li:last-child:nth-child(3n + 1) .place-card { aspect-ratio: 4 / 1; }
+  .place-grid li:last-child:nth-child(3n + 1) .place-card img { object-position: center 40%; }
+  .place-grid li:last-child:nth-child(3n + 1) .place-card__name { left: 50%; right: auto; transform: translateX(-50%); padding: 6px 22px; }
+  .airport-card__media { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- Mobile: 320px – 767px ---------- */
+@media (max-width: 767px) {
+  .travel .sec-head { margin-bottom: 28px; }
+  .travel .sec-title { font-size: 28px; }
+  .travel .sec-sub { font-size: 14px; }
+  .travel__panels { gap: 28px; }
+  .travel-panel__head { gap: 12px; margin-bottom: 14px; padding: 4px; }
+  .travel-panel__icon { width: 40px; height: 40px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .7), 0 4px 10px rgba(214, 170, 40, .3); }
+  .travel-panel__icon svg { width: 20px; height: 20px; }
+  .travel-panel__title { font-size: 21px; }
+  .airport-grid, .place-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .place-grid li:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .place-grid li:last-child:nth-child(3n + 1) .place-card { aspect-ratio: 4 / 3.2; }
+  .airport-card, .place-card { border-radius: 14px; }
+  .airport-card__foot { gap: 6px; padding: 10px 10px 12px; }
+  .airport-card__pre { font-size: 12px; }
+  .airport-card__name { font-size: 14px; }
+  .airport-card__post { margin-top: 2px; font-size: 12px; }
+  .airport-card__arrow { width: 28px; height: 28px; }
+  .airport-card__arrow svg { width: 14px; height: 14px; }
+  .place-card__name { left: 6px; right: 6px; bottom: 6px; gap: 4px; padding: 6px 4px; border-radius: 10px; font-size: 13px; }
+  .place-card__name svg { width: 13px; height: 13px; }
+}
+@media (max-width: 359px) {
+  .airport-grid, .place-grid { gap: 10px; }
+  .airport-card__name { font-size: 13px; }
+  .place-card__name { font-size: 12px; }
+}
+
+/* CTA + credits */
+.travel__cta { display: flex; justify-content: center; margin-top: 44px; }
+.travel__cta-btn { padding: 20px 44px; font-size: 15px; box-shadow: 0 14px 30px rgba(214, 170, 40, .35); }
+.travel__cta-btn svg { transition: transform .25s; }
+.travel__cta-btn:hover svg { transform: translateX(4px); }
+@media (max-width: 767px) {
+  .travel__cta { margin-top: 32px; }
+  .travel__cta-btn { width: 100%; max-width: 420px; padding: 18px 16px; font-size: 14px; letter-spacing: .08em; }
+}
+
+.travel__credits { max-width: 860px; margin: 28px auto 0; font-size: 12px; line-height: 1.6; color: var(--c-body); text-align: center; }
+.travel__credits summary { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
+.travel__credits ul { list-style: none; margin: 12px 0 0; padding: 0; text-align: left; columns: 2 280px; column-gap: 32px; overflow-wrap: anywhere; }
+.travel__credits a { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .airport-card, .airport-card img, .place-card, .place-card img { transition: none; }
+}

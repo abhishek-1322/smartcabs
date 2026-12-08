@@ -19,6 +19,13 @@ export const PAGE_META = {
     canonical: `${SITE_URL}/faq`,
     ogDescription: null,
   },
+  '/about': {
+    title: 'About Us | Smart Cabs',
+    description:
+      'Smart Cabs is a 24X7 taxi service in Civil City, Ludhiana: one way, round trip, tour packages and airport transfers from all over Punjab to Delhi, Chandigarh, Amritsar and Halwara airports.',
+    canonical: `${SITE_URL}/about`,
+    ogDescription: 'All Over INDIA Service \n+91 7059223000',
+  },
   notFound: {
     title: 'Smart Cabs',
     description: null,

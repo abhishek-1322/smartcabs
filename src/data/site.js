@@ -20,6 +20,7 @@ export const BUSINESS = {
 
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
   { label: 'FAQ', to: '/faq' },
 ];
 
@@ -92,30 +93,45 @@ export const FLEET = {
   ],
 };
 
-const fare = (route) => whatsapp(`I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20${route}%20TO%20DELHI`);
-const CHD = fare('CHANDIGARH');
-const routeItems = [
-  ['Ludhiana to Delhi', '01', fare('DELHI')],
-  ['Amritsar to Delhi', '02', fare('AMRITSAR')],
-  ['Chandigarh to Delhi', '03', CHD],
-  ['Raikot to Delhi IGI', '04'], ['Phagwara to Delhi IGI', '05'], ['Noormahal to Delhi IGI', '06'],
-  ['Nakodar to Delhi IGI', '07'], ['Nawanshahar to Delhi IGI', '08'], ['Jagraon to Delhi IGI', '09'],
-  ['Jalandhar to Delhi IGI', '10'], ['Hoshiarpur to Delhi IGI', '11'], ['Banga to Delhi IGI', '12'],
-  ['Abohar to Delhi IGI', '22'], ['Phillaur to Delhi IGI', '14'], ['Goraya to Delhi IGI', '15'],
-  ['Kapurthala to Delhi IGI', '16'], ['Moga to Delhi IGI', '17'], ['Jagraon to Delhi IGI', '18'],
-  ['Khanna to Delhi IGI', '19'], ['Mohali to Delhi IGI', '20'], ['Patiala to Delhi IGI', '21'],
-  ['Adampur to Delhi IGI', '22'], ['Ahmedgarh to Delhi IGI', '23'], ['Amloh to Delhi IGI', '24'],
-  ['Anandpur to Delhi IGI', '25'], ['Badhni Kalan to Delhi IGI', '26'], ['Bagha Purana to Delhi IGI', '27'],
-  ['Balachaur to Delhi IGI', '28'], ['Banur to Delhi IGI', '29'], ['Barnala to Delhi IGI', '30'],
-  ['Bassi Pathana to Delhi IGI', '31'], ['Batala to Delhi IGI', '32'],
-];
+// Our Services: four consolidated airport transfers + popular tourist places.
+// Cards open WhatsApp with a pre-filled enquiry (same booking channel as the fleet cards).
+// Photos: Wikimedia Commons, free licences; credits are shown in the section (see docs/ASSETS.md).
+const photo = (file) => ({
+  src: `${IMG}/${file}-800.jpg`,
+  srcSet: `${IMG}/${file}-400.jpg 400w, ${IMG}/${file}-800.jpg 800w, ${IMG}/${file}-1600.jpg 1600w`,
+});
 
-export const PRICING = {
-  sectionTitle: 'PRICING',
-  categoryTitle: 'To Delhi Airport',
-  categoryDescription: 'Add a description about this category',
-  footnote: 'More',
-  items: routeItems.map(([title, price, href = CHD]) => ({ title, price, link: { label: 'Enquire', href } })),
+export const TRAVEL = {
+  eyebrow: 'Our Services',
+  title: 'Your Travel, Our Priority',
+  subtitle: 'Book your cab for airport transfers or explore top tourist destinations with ease.',
+  airports: {
+    title: 'Airport Transfers',
+    subtitle: 'From anywhere in Punjab to major airports and back',
+    items: [
+      { slug: 'delhi-airport', name: 'Delhi Airport', image: photo('airports/delhi-airport'), credit: { author: 'Bharatahs', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Sculpture_of_hasta_mudras_at_Indira_Gandhi_International_Airport.jpg' }, href: whatsapp('I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20PUNJAB%20TO%20DELHI%20AIRPORT%20(OR%20VICE%20VERSA)') },
+      { slug: 'chandigarh-airport', name: 'Chandigarh Airport', image: photo('airports/chandigarh-airport'), credit: { author: 'Biswarup Ganguly', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Terminal_Building_-_Chandigarh_International_Airport_-_Mohali_2016-08-04_5870.JPG' }, href: whatsapp('I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20PUNJAB%20TO%20CHANDIGARH%20AIRPORT%20(OR%20VICE%20VERSA)') },
+      { slug: 'amritsar-airport', name: 'Amritsar Airport', image: photo('airports/amritsar-airport'), credit: { author: 'ほっきー', license: 'CC0', licenseUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', source: 'https://commons.wikimedia.org/wiki/File:Amritsar_Airport_2024.jpg' }, href: whatsapp('I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20PUNJAB%20TO%20AMRITSAR%20AIRPORT%20(OR%20VICE%20VERSA)') },
+      { slug: 'halwara-airport', name: 'Halwara Airport', image: photo('airports/halwara-airport'), credit: { author: 'IAMANKURMAHAJAN', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:HALWARA_AIRPORT.jpg' }, href: whatsapp('I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20PUNJAB%20TO%20HALWARA%20AIRPORT%20(OR%20VICE%20VERSA)') },
+    ],
+  },
+  places: {
+    title: 'Popular Tourist Places',
+    subtitle: 'Explore the best destinations with our reliable cab service',
+    items: [
+      { slug: 'kashmir', name: 'Kashmir', image: photo('destinations/kashmir'), credit: { author: 'Suhail Skindar Sofi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20KASHMIR') },
+      { slug: 'manali', name: 'Manali', image: photo('destinations/manali'), credit: { author: 'Shameer Thajudeen', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Mountains,_Manali,_Himachal_Pradesh.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20MANALI') },
+      { slug: 'chandigarh', name: 'Chandigarh', image: photo('destinations/chandigarh'), credit: { author: 'Raakesh Blokhra', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0', source: 'https://commons.wikimedia.org/wiki/File:Open_Hand_monument,_Chandigarh.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20CHANDIGARH') },
+      { slug: 'rishikesh', name: 'Rishikesh', image: photo('destinations/rishikesh'), credit: { author: 'Snehrashmi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Lakshman_Jhula_Bridge_-_Hrishikesh_-_Uttarakhand_001.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20RISHIKESH') },
+      { slug: 'mussoorie', name: 'Mussoorie', image: photo('destinations/mussoorie'), credit: { author: 'Inder S Kharayat', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Kempty_Falls_Mussoorie_2.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20MUSSOORIE') },
+      { slug: 'shimla', name: 'Shimla', image: photo('destinations/shimla'), credit: { author: 'ShashankSharma2511', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Christ_Church,_Shimla.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20SHIMLA') },
+      { slug: 'dharamshala', name: 'Dharamshala', image: photo('destinations/dharamshala'), credit: { author: 'Tanvi.sharmaaa', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/File:Triund_Hill_Top.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20DHARAMSHALA') },
+      { slug: 'dalhousie', name: 'Dalhousie', image: photo('destinations/dalhousie'), credit: { author: 'Kashyap Ankita', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Dalhousie_Khajjiar.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20DALHOUSIE') },
+      { slug: 'jaipur', name: 'Jaipur', image: photo('destinations/jaipur'), credit: { author: 'Chainwit.', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20JAIPUR') },
+      { slug: 'amritsar', name: 'Amritsar', image: photo('destinations/amritsar'), credit: { author: 'Oleg Yunakov', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20AMRITSAR') },
+    ],
+  },
+  cta: { label: 'Book Your Ride Today', href: '#booking' },
 };
 
 export const COUNTDOWN = {
@@ -223,8 +239,8 @@ export const FAQ = {
       slug: 'airport-transfers',
       title: 'Airport Transfers',
       questions: [
-        { slug: 'which-airports', title: 'Which airports do you serve?', answer: 'Chandigarh, Amritsar and Delhi Airport, 24x7.' },
-        { slug: 'delhi-igi-cities', title: 'Which cities do you cover for Delhi IGI Airport?', answer: 'We run Delhi Airport trips from Ludhiana, Amritsar, Chandigarh, Jalandhar, Hoshiarpur, Phagwara, Moga, Khanna, Mohali, Patiala, Barnala, Batala and many more cities. See the "To Delhi Airport" section on our home page to search for your city.' },
+        { slug: 'which-airports', title: 'Which airports do you serve?', answer: 'Delhi, Chandigarh, Amritsar and Halwara airports – from anywhere in Punjab to the airport and back.' },
+        { slug: 'delhi-igi-cities', title: 'Do you pick up from my city in Punjab?', answer: 'Yes. Our airport transfers run from anywhere in Punjab to Delhi, Chandigarh, Amritsar and Halwara airports, and back. Call or WhatsApp us with your pickup city to get the fare.' },
       ],
     },
     {
@@ -310,9 +326,60 @@ export const FOOTER = {
     { label: 'Home', to: '/' },
     { label: 'Book a Ride', to: '/#booking' },
     { label: 'Our Fleets', to: '/#fleet' },
-    { label: 'Delhi Airport Pricing', to: '/#pricing' },
+    { label: 'Airport Transfers', to: '/#services' },
+    { label: 'Tourist Places', to: '/#tourist-places' },
+    { label: 'About Us', to: '/about' },
     { label: 'Contact Us', to: '/#contact-us' },
     { label: 'FAQ', to: '/faq' },
   ],
   services: ['One Way Service', 'Round-Trip & Up-Down', 'Tour Packages', 'Delhi Airport Transfers'],
+};
+
+/* ---------- About Us page ----------
+   Every statement restates information already published on this site
+   (tagline, services, highlights, fleet, airports, refund policy, lucky draw, address).
+   Add your own story (founding year, team, milestones) in `story` if you want one. */
+const spot = (n, id) => ({
+  src: `${IMG}/spotlight/slide-${n}-${id}-1280.jpg`,
+  srcSet: `${IMG}/spotlight/slide-${n}-${id}-806.jpg 806w, ${IMG}/spotlight/slide-${n}-${id}-1280.jpg 1280w`,
+});
+
+export const ABOUT = {
+  eyebrow: 'About Us',
+  title: 'Your Personal Chauffeur, Just a Tap Away',
+  intro: 'Smart Cabs is a taxi service based in Civil City, Ludhiana. We drive you anywhere in India – one way, round trip, on tour or to the airport – and we are available 24X7, just a Call/Text away.',
+  image: { ...spot(1, '1695485106'), alt: 'Smart Cabs chauffeur helping a passenger with her luggage' },
+  stats: [
+    { value: '24X7', label: 'Available for bookings' },
+    { value: '2 mins', label: 'Typical response time' },
+    { value: '8', label: 'Vehicle types in our fleet' },
+    { value: '4', label: 'Airports served from Punjab' },
+  ],
+  story: {
+    title: 'Travel made simple, from Ludhiana to all over India',
+    paragraphs: [
+      'From a quick drop to Delhi Airport to a week-long family tour in the hills, we plan the ride around you. Tell us where you want to go, and we share the fare and confirm your trip.',
+      'Our airport transfers run from anywhere in Punjab to Delhi, Chandigarh, Amritsar and Halwara airports, and back. Our tour packages take you to places like Kashmir, Manali, Shimla, Rishikesh and Jaipur.',
+    ],
+    image: { ...spot(2, '1941471617'), alt: 'Smart Cabs driver at the wheel' },
+  },
+  services: [
+    { icon: 'navigation', title: 'One Way Service', text: 'Pay only for the drive you need, to any city.', to: '/#booking' },
+    { icon: 'repeat', title: 'Round-Trip & Up-Down', text: 'Onward and return journeys planned together.', to: '/#booking' },
+    { icon: 'plane', title: 'Airport Transfers', text: 'All Punjab to Delhi, Chandigarh, Amritsar and Halwara airports, and back.', to: '/#airport-transfers' },
+    { icon: 'pin', title: 'Tour Packages', text: 'One Tour & Billion Memories. Experience All-India.', to: '/#tourist-places' },
+  ],
+  why: [
+    { icon: 'clock', title: 'Always available', text: 'We are available 24X7 and respond within 2 mins.' },
+    { icon: 'refund', title: '100% refund policy', text: 'Full refund if you cancel at least 24 HRS before pickup, or if a driver fails to arrive.' },
+    { icon: 'shield', title: 'Your privacy matters', text: 'We keep your details private and end to end encrypted.' },
+    { icon: 'users', title: 'A car for every group', text: 'Economic, Premium and Luxury cars, plus Tempo Travellers with 12, 17 and 26 seats.' },
+    { icon: 'check', title: 'Per km pricing', text: 'Yes – we provide taxis on per kilometre charges.' },
+    { icon: 'info', title: 'Monthly lucky draw', text: 'Every month one lucky passenger gets their full fare refunded.' },
+  ],
+  cta: {
+    title: 'Ready to ride with Smart Cabs?',
+    text: 'Book online, call us, or send a WhatsApp message – we are just a Call/Text away.',
+    book: { label: 'Book a Ride', to: '/#booking' },
+  },
 };

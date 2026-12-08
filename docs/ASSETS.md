@@ -61,6 +61,35 @@ These are self-hosted copies of the exact `woff2` files the live site loads from
 
 All three are SIL Open Font License fonts. The live theme also lists Lato in its font stack, but no element uses it, so it was not downloaded.
 
+## Airport and destination photos (Our Services section, December 2026)
+
+These are free-licence photos from Wikimedia Commons, kept in `public/assets/images/airports/` and `public/assets/images/destinations/`. Each one was taken from a high-resolution source: the original, or Commons' 3840px rendition, at least 1706px wide after cropping. It was centre-cropped to 4:3, given a light contrast, colour and sharpening pass, and saved at 1600, 800 and 400 px wide (JPEG, quality 84 / 84 / 80). The browser picks the size the screen needs through `srcset`.
+
+Credits are shown on the page under "Photo credits", as CC BY and CC BY-SA require. If you replace a photo, update its `credit` in `TRAVEL` (`src/data/site.js`).
+
+| Files | Source | Author | Licence |
+|---|---|---|---|
+| `airports/delhi-airport-1600.jpg` / `-800.jpg` / `-400.jpg` | [Sculpture of hasta mudras at Indira Gandhi International Airport.jpg](https://commons.wikimedia.org/wiki/File:Sculpture_of_hasta_mudras_at_Indira_Gandhi_International_Airport.jpg) | Bharatahs | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `airports/chandigarh-airport-1600.jpg` / `-800.jpg` / `-400.jpg` | [Terminal Building - Chandigarh International Airport - Mohali 2016-08-04 5870.JPG](https://commons.wikimedia.org/wiki/File:Terminal_Building_-_Chandigarh_International_Airport_-_Mohali_2016-08-04_5870.JPG) | Biswarup Ganguly | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| `airports/amritsar-airport-1600.jpg` / `-800.jpg` / `-400.jpg` | [Amritsar Airport 2024.jpg](https://commons.wikimedia.org/wiki/File:Amritsar_Airport_2024.jpg) | ほっきー | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `airports/halwara-airport-1600.jpg` / `-800.jpg` / `-400.jpg` | [HALWARA AIRPORT.jpg](https://commons.wikimedia.org/wiki/File:HALWARA_AIRPORT.jpg) | IAMANKURMAHAJAN | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `destinations/kashmir-1600.jpg` / `-800.jpg` / `-400.jpg` | [Dal Lake Hazratbal Srinagar.jpg](https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg) | Suhail Skindar Sofi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `destinations/manali-1600.jpg` / `-800.jpg` / `-400.jpg` | [Mountains, Manali, Himachal Pradesh.jpg](https://commons.wikimedia.org/wiki/File:Mountains,_Manali,_Himachal_Pradesh.jpg) | Shameer Thajudeen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `destinations/chandigarh-1600.jpg` / `-800.jpg` / `-400.jpg` | [Open Hand monument, Chandigarh.jpg](https://commons.wikimedia.org/wiki/File:Open_Hand_monument,_Chandigarh.jpg) | Raakesh Blokhra | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `destinations/rishikesh-1600.jpg` / `-800.jpg` / `-400.jpg` | [Lakshman Jhula Bridge - Hrishikesh - Uttarakhand 001.jpg](https://commons.wikimedia.org/wiki/File:Lakshman_Jhula_Bridge_-_Hrishikesh_-_Uttarakhand_001.jpg) | Snehrashmi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `destinations/mussoorie-1600.jpg` / `-800.jpg` / `-400.jpg` | [Kempty Falls Mussoorie 2.jpg](https://commons.wikimedia.org/wiki/File:Kempty_Falls_Mussoorie_2.jpg) | Inder S Kharayat | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `destinations/shimla-1600.jpg` / `-800.jpg` / `-400.jpg` | [Christ Church, Shimla.jpg](https://commons.wikimedia.org/wiki/File:Christ_Church,_Shimla.jpg) | ShashankSharma2511 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| `destinations/dharamshala-1600.jpg` / `-800.jpg` / `-400.jpg` | [Triund Hill Top.jpg](https://commons.wikimedia.org/wiki/File:Triund_Hill_Top.jpg) | Tanvi.sharmaaa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `destinations/dalhousie-1600.jpg` / `-800.jpg` / `-400.jpg` | [Dalhousie Khajjiar.jpg](https://commons.wikimedia.org/wiki/File:Dalhousie_Khajjiar.jpg) | Kashyap Ankita | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `destinations/jaipur-1600.jpg` / `-800.jpg` / `-400.jpg` | [Hawa Mahal east facade (14-07-2022).jpg](https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg) | Chainwit. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `destinations/amritsar-1600.jpg` / `-800.jpg` / `-400.jpg` | [Hamandir Sahib (Golden Temple).jpg](https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg) | Oleg Yunakov | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+
+Destination notes:
+- The Dharamshala photo is Triund ridge above McLeod Ganj.
+- The Dalhousie photo is Khajjiar meadow, about 22 km from Dalhousie.
+- The Delhi photo is the Terminal 3 check-in hall with its hand-gesture (mudra) wall.
+- The Amritsar Airport photo is the terminal front at night.
+
 ## Not downloaded (deliberately)
 
 - The GoDaddy "Airo" freemium ad bar and the "Powered by GoDaddy Airo" logo. These are builder advertising, not site content (see `docs/AUDIT.md` §7).
