@@ -24,7 +24,7 @@
   color: var(--c-tagline); white-space: pre-wrap;
 }
 .hero__sub { margin-bottom: 16px; max-width: 750px; }
-.hero__sub p { font-size: var(--fs-md); line-height: 1.5; color: var(--c-hero-text); }
+.hero__sub p { font-size: var(--fs-md); line-height: 1.5; color: var(--c-hero-text); font-weight: 700; }
 .hero__cta { margin-top: 24px; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .hero__btn { width: 100%; }
 .hero__btn.btn--primary:hover { background: var(--c-primary-hover-light); }

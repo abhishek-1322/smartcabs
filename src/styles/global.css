@@ -245,7 +245,7 @@ input, textarea { font: inherit; }
 .btn--pill { transition: background-color .25s, color .25s, transform .25s, box-shadow .25s; }
 .btn--whatsapp { background: var(--c-whatsapp); color: #fff; }
 .btn--whatsapp:hover { background: var(--c-whatsapp-dark); color: #fff; transform: translateY(-1px); }
-.btn--ghost-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.btn--ghost-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 1); }
 .btn--ghost-light:hover { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1.5px #fff; }
 .btn--ghost-dark { background: transparent; color: var(--c-ink-2); box-shadow: inset 0 0 0 1.5px var(--c-ink-2); }
 .btn--ghost-dark:hover { background: var(--c-ink-2); color: #fff; }

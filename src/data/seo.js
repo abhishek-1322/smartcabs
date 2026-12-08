@@ -33,12 +33,6 @@ export const PAGE_META = {
     canonical: `${SITE_URL}/contact`,
     ogDescription: 'All Over INDIA Service \n+91 7059223000',
   },
-  '/photo-credits': {
-    title: 'Photo Credits | Smart Cabs',
-    description: 'Credits and licences for the airport and tourist place photos used on the Smart Cabs website.',
-    canonical: `${SITE_URL}/photo-credits`,
-    ogDescription: 'All Over INDIA Service \n+91 7059223000',
-  },
   notFound: {
     title: 'Smart Cabs',
     description: null,

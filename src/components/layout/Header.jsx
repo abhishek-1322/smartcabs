@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import PromoBanner from './PromoBanner.jsx';
+// import PromoBanner from './PromoBanner.jsx';
 import NavLinks from './NavLinks.jsx';
 import MobileDrawer from './MobileDrawer.jsx';
 import { HamburgerIcon, PhoneIcon } from '../ui/Icons.jsx';
@@ -46,7 +46,7 @@ export default function Header() {
 
   return (
     <>
-      <PromoBanner />
+      {/* <PromoBanner /> */}
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container site-header__bar">
           <button

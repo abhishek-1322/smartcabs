@@ -48,7 +48,7 @@ export default function BookingSection() {
               <WhatsAppIcon size={18} /> WhatsApp
             </a>
           </div>
-          <p className="booking__phone">or call <a href={CALL_NOW.href}>{CALL_NOW.number}</a></p>
+          <p className="booking__phone">or call <a href={CALL_NOW.href}>{CALL_NOW.number}, +91 7059223000 </a></p>
         </aside>
 
         <div className="booking__card card reveal" data-delay="1">
