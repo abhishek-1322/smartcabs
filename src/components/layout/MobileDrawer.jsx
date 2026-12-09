@@ -57,7 +57,12 @@ export default function MobileDrawer({ open, onClose }) {
 
         <div className="nav-drawer__contact">
           <p className="nav-drawer__label">24X7 Hrs Available</p>
-          <a href={CALL_NOW.href} className="btn btn--primary btn--pill" tabIndex={tab}><PhoneIcon size={18} /> {CALL_NOW.number}</a>
+          <a href={CALL_NOW.href} className="btn btn--primary btn--pill" tabIndex={tab}><PhoneIcon size={18} />
+            <div className='nav-darwer-contact-numbers'>
+              <span>{CALL_NOW.number}</span>
+              <span>{CALL_NOW.secondaryNumber}</span>
+            </div>
+          </a>
           <a href={WHATSAPP_FLOAT.href} target="_blank" rel="noopener noreferrer" className="btn btn--whatsapp btn--pill" tabIndex={tab}>
             <WhatsAppIcon size={18} /> WhatsApp
           </a>

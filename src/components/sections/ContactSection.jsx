@@ -78,7 +78,7 @@ export default function ContactSection() {
               </li>
               <li>
                 <span className="icon-badge"><PhoneIcon size={20} /></span>
-                <div><span className="contact__k">Phone</span><p><a className="link" href={BUSINESS.contactPhone.href}>{BUSINESS.contactPhone.label}</a></p></div>
+                <div><span className="contact__k">Phone</span><p><a className="link" href={BUSINESS.contactPhone.href}>{BUSINESS.contactPhone.label}, {BUSINESS.phoneSecondary.label}</a></p></div>
               </li>
               <li>
                 <span className="icon-badge"><ClockIcon size={20} /></span>

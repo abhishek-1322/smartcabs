@@ -7,11 +7,11 @@ export const whatsapp = (text) => WA + text;
 
 export const BUSINESS = {
   name: 'Smart Cabs',
-  phonePrimary: { label: '+91 9464419801', href: 'tel:+919464419801' },
+  phonePrimary: { label: '+91 94644 19801', href: 'tel:+919464419801' },
   phonePrimarySpaced: { label: '+91 94644 19801', href: 'tel:+919464419801' },
-  phoneSecondary: { label: '+917059223000', href: 'tel:+917059223000' },
-  addressContact: 'Civil City, Ludhiana, PB 141001, India',
-  addressFooter: 'Civil City, Ludhiana, Punjab, India',
+  phoneSecondary: { label: '+91 70592 23000', href: 'tel:+917059223000' },
+  addressContact: 'Street No. 7, Civil City, Ludhiana, Punjab',
+  addressFooter: 'Street No. 7, Civil City, Ludhiana, Punjab',
   directionsUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
   mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
   contactPhone: { label: '+91 94644 19801', href: 'tel:+919464419801' },
@@ -186,13 +186,13 @@ export const CONTACT = {
   openToday: 'Open today',
   // dayOfWeek follows Date#getDay (0 = Sunday)
   hours: [
-    { day: 'Mon', dayOfWeek: 1, open: '09:00', close: '09:00' },
-    { day: 'Tue', dayOfWeek: 2, open: '09:00', close: '09:00' },
-    { day: 'Wed', dayOfWeek: 3, open: '09:00', close: '09:00' },
-    { day: 'Thu', dayOfWeek: 4, open: '09:00', close: '09:00' },
-    { day: 'Fri', dayOfWeek: 5, open: '09:00', close: '09:00' },
-    { day: 'Sat', dayOfWeek: 6, open: '09:00', close: '09:00' },
-    { day: 'Sun', dayOfWeek: 0, open: '09:00', close: '09:00' },
+    { day: 'Mon', dayOfWeek: 1, open: '09:00', close: '21:00' },
+    { day: 'Tue', dayOfWeek: 2, open: '09:00', close: '21:00' },
+    { day: 'Wed', dayOfWeek: 3, open: '09:00', close: '21:00' },
+    { day: 'Thu', dayOfWeek: 4, open: '09:00', close: '21:00' },
+    { day: 'Fri', dayOfWeek: 5, open: '09:00', close: '21:00' },
+    { day: 'Sat', dayOfWeek: 6, open: '09:00', close: '21:00' },
+    { day: 'Sun', dayOfWeek: 0, open: '09:00', close: '21:00' },
   ],
   revealLabel: 'Drop us a line!',
   cancelLabel: 'Cancel',
@@ -297,7 +297,7 @@ export const RECAPTCHA_NOTICE = {
 /* ---------- Redesign additions ---------- */
 
 // "Call Now" buttons dial the main business number (also the WhatsApp number).
-export const CALL_NOW = { label: 'Call Now', number: '+91 94644 19801', href: 'tel:+919464419801' };
+export const CALL_NOW = { label: 'Call Now', number: '+91 94644 19801', href: 'tel:+919464419801', secondaryNumber:'+91 70592 23000' };
 
 // Floating WhatsApp button – opens a chat with the business number.
 export const WHATSAPP_FLOAT = {
