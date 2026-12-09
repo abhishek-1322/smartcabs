@@ -29,6 +29,13 @@
 .hero__btn { width: 100%; }
 .hero__btn.btn--primary:hover { background: var(--c-primary-hover-light); }
 @media (min-width: 768px) { .hero__btn { width: auto; } }
+/* Phones: keep both buttons inside the rounded hero box. The labels may wrap
+   and use tighter spacing instead of overflowing past the edges. */
+@media (max-width: 767px) {
+  .hero__content { padding: 32px 16px; }
+  .hero__text { width: 100%; min-width: 0; }
+  .hero__btn { max-width: 100%; padding: 12px 20px; letter-spacing: 0.1em; white-space: normal; }
+}
 @media (min-width: 1024px) {
   .hero { padding: 0 48px 48px; }
   .hero__media { height: 700px; }
