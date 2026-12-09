@@ -180,7 +180,7 @@ On the production build, a round-trip booking was sent end to end through a loca
   - shows on load;
   - Close or the CTA sets a cookie for 1 day;
   - stays hidden after reload.
-- Cookie banner: slides in; Accept and Decline set cookies for 60 days.
+- Cookie banner: **currently hidden** (commented out in `src/components/layout/Layout.jsx`; the component is kept). When enabled it slides in; Accept and Decline set cookies for 60 days.
 - Mobile drawer: opens and closes, locks page scrolling, and closes when a link is used.
 - Business hours expand to the full week, with today in bold.
 - "Drop us a line!":
