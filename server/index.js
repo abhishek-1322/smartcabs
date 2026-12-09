@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { PAGE_META } from '../src/data/seo.js';
 import { isMailConfigured } from './mailer.js';
 import { handleFormSubmission } from './handleForm.js';
+import { renderSeoHtml } from './seo-html.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -38,24 +39,11 @@ app.use('/api', (err, _req, res, _next) => {
 if (isProd) {
   const dist = path.resolve(__dirname, '../dist');
   const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/\n/g, '&#10;');
-
-  const render = (meta) => {
-    const tags = [`<title>${esc(meta.title)}</title>`];
-    if (meta.description) tags.push(`<meta name="description" content="${esc(meta.description)}" />`);
-    if (meta.canonical) {
-      tags.push(`<link rel="canonical" href="${meta.canonical}" />`);
-      tags.push(`<meta property="og:url" content="${meta.canonical}" />`);
-    }
-    if (meta.ogDescription) tags.push(`<meta property="og:description" content="${esc(meta.ogDescription)}" />`);
-    return template.replace(/<!--seo:start-->[\s\S]*<!--seo:end-->/, tags.join('\n    '));
-  };
-
-  app.use(express.static(dist, { index: false, maxAge: '7d' }));
+  app.use(express.static(dist, { index: false, redirect: false, maxAge: '7d' }));
   app.get('*', (req, res) => {
     const route = req.path.replace(/\/+$/, '') || '/';
     const meta = PAGE_META[route];
-    res.status(meta ? 200 : 404).type('html').send(render(meta || PAGE_META.notFound));
+    res.status(meta ? 200 : 404).type('html').send(renderSeoHtml(template, meta || PAGE_META.notFound));
   });
 }
 

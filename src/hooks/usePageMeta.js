@@ -14,7 +14,7 @@ function setMeta(selector, attr, value) {
 }
 
 // Keeps <title>, description, canonical and og tags in sync on client-side navigation.
-// (The production server also injects them into the initial HTML for crawlers.)
+// (The initial HTML already has them: server/seo-html.js via Express or scripts/prerender.js.)
 export default function usePageMeta(key) {
   useEffect(() => {
     const meta = PAGE_META[key] || PAGE_META.notFound;
@@ -22,6 +22,11 @@ export default function usePageMeta(key) {
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('link[rel="canonical"]', 'href', meta.canonical);
     setMeta('meta[property="og:url"]', 'content', meta.canonical);
-    if (meta.ogDescription) setMeta('meta[property="og:description"]', 'content', meta.ogDescription);
+    setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex' : null);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    const social = meta.ogDescription || meta.description;
+    setMeta('meta[property="og:description"]', 'content', social);
+    setMeta('meta[name="twitter:description"]', 'content', social);
   }, [key]);
 }

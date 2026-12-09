@@ -21,16 +21,36 @@ npm start                   # production: site + API on http://localhost:3000 (P
 npm run preview             # build + start
 ```
 
-In production, `npm start` serves `dist/` and the API from one Node process. For each route it writes the page's `<title>`, description, canonical and Open Graph tags into the HTML, so crawlers see the same meta tags as on the live site. Unknown paths return the "Page Not Found" page with HTTP status 404.
+In production, `npm start` serves `dist/` and the API from one Node process. On Vercel, the static files in `dist/` and the function in `api/` do the same job. Either way, each page's raw HTML already carries its own SEO tags (see "SEO" below). Unknown paths return the "Page Not Found" page with HTTP status 404.
+
+## SEO
+
+- **Per-page tags.** Each page's title, description, canonical, Open Graph and Twitter tags live in `src/data/seo.js`.
+  - `server/seo-html.js` writes them into the HTML.
+  - `npm run build` runs `scripts/prerender.js` after Vite. It writes `dist/index.html`, `about.html`, `contact.html`, `faq.html` and `404.html`, each with its own tags.
+  - `vercel.json` (`cleanUrls`) makes Vercel serve `/about` from `about.html`.
+  - The Express server (`npm start`) renders the same tags itself.
+  - In the browser, `usePageMeta` keeps them in sync while you click between pages.
+- **Adding a page.** Add a route in `src/App.jsx` and an entry in `PAGE_META`. The build then creates its HTML file. Also add it to `public/sitemap.xml`.
+- **Unknown paths** get `404.html` with status 404 and `noindex`.
+  - `/photo-credits` is in this group: the page works, but it has no `PAGE_META` entry.
+- **Business details for Google.** `index.html` contains a schema.org `LocalBusiness` block: name, phones, address, map coordinates, 24x7 hours, India as the service area.
+  - No price range, social profiles or reviews are included: there is no verified data for them yet.
+- **Assumes the smartcabs.in domain.** The canonical links, `sitemap.xml`, `robots.txt` and the business block all use `https://smartcabs.in`.
+- **Owner tasks (outside the code):**
+  1. Point the smartcabs.in domain at the Vercel project.
+  2. Add the site to Google Search Console and submit `https://smartcabs.in/sitemap.xml`.
+  3. Claim or create the Google Business Profile for Smart Cabs, Civil City, Ludhiana, with the same name, phone and address as the site.
 
 ## Project structure
 
 ```
 server/            Express API (form submission -> SMTP) + production static server
+scripts/           prerender.js: per-page HTML with SEO tags after vite build
                    handleForm.js is shared with the Vercel function; mail-test.js checks SMTP
 api/forms/         Vercel serverless function for POST /api/forms/:formId
 src/
-  data/            all copy, links, form definitions, SEO meta (verbatim from the live site)
+  data/            all copy, links, form definitions, SEO meta (seo.js)
   components/
     layout/        PromoBanner, Header (+ mobile drawer), Footer, Layout
     sections/      Hero, Booking (One Way / Round-Trip tabs), Fleet, Spotlight, Travel (airports + tourist places + holy places), Countdown, Refund, Contact
