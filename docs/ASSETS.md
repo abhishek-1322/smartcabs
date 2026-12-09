@@ -95,6 +95,27 @@ Destination notes:
 - The GoDaddy "Airo" freemium ad bar and the "Powered by GoDaddy Airo" logo. These are builder advertising, not site content (see `docs/AUDIT.md` §7).
 - The Google Maps tiles. The live site's Maps JS widget is broken (`InvalidClientIdMapError`). The rebuild embeds a keyless Google Maps iframe for the same address.
 
+## Holy place photos (Our Services section, December 2026)
+
+These are free-licence photos from Wikimedia Commons, kept in `public/assets/images/holy-places/`. Each was downloaded at Commons' 3840px rendition (or the original when smaller), cropped to 4:3, and saved at 1600, 800 and 400 px wide (JPEG quality 82), with no other edits. The Ayodhya source is a 2121 × 3771 portrait, so its 4:3 crop (2121 × 1591) is slightly under 1600 px tall before resizing.
+
+Commons has no freely licensed photo of the main Ram Mandir building in Ayodhya yet, so the Ayodhya card shows the lit gateway inside the Shri Ram Janmabhoomi Mandir complex. Replace it if you get a licensed photo of the temple itself.
+
+The credits are listed on the "Photo Credits" page (`/photo-credits`). CC BY-SA requires a credit to be reachable from the site.
+
+| Files | Source | Author | Licence |
+|---|---|---|---|
+| `holy-places/kedarnath-1600.jpg` / `-800.jpg` / `-400.jpg` | [Kedarnath Temple in Rainy season.jpg](https://commons.wikimedia.org/wiki/File:Kedarnath_Temple_in_Rainy_season.jpg) | Shivam Kumar 766 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/haridwar-1600.jpg` / `-800.jpg` / `-400.jpg` | [Har Ki Pauri, Haridwar.jpg](https://commons.wikimedia.org/wiki/File:Har_Ki_Pauri,_Haridwar.jpg) | Livefree2013 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `holy-places/vaishno-devi-1600.jpg` / `-800.jpg` / `-400.jpg` | [Vaisno dev bhawan.jpg](https://commons.wikimedia.org/wiki/File:Vaisno_dev_bhawan.jpg) | Devansh srivastav | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/kashi-vishwanath-1600.jpg` / `-800.jpg` / `-400.jpg` | [Shri Kashi Vishwanath Temple 6.jpg](https://commons.wikimedia.org/wiki/File:Shri_Kashi_Vishwanath_Temple_6.jpg) | Gannu03 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/ayodhya-ram-mandir-1600.jpg` / `-800.jpg` / `-400.jpg` | [Illuminated gateway inside Shri Ram Janmabhoomi Mandir complex, Ayodhya.png](https://commons.wikimedia.org/wiki/File:Illuminated_gateway_inside_Shri_Ram_Janmabhoomi_Mandir_complex,_Ayodhya.png) | Gamerzer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/badrinath-1600.jpg` / `-800.jpg` / `-400.jpg` | [Badrinath Temple.jpg](https://commons.wikimedia.org/wiki/File:Badrinath_Temple.jpg) | Harshit SR | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/golden-temple-1600.jpg` / `-800.jpg` / `-400.jpg` | [Golden Temple, Amritsar 02.jpg](https://commons.wikimedia.org/wiki/File:Golden_Temple,_Amritsar_02.jpg) | Bernard Gagnon | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/jagannath-puri-1600.jpg` / `-800.jpg` / `-400.jpg` | [Shri Jagannath temple.jpg](https://commons.wikimedia.org/wiki/File:Shri_Jagannath_temple.jpg) | Prachites | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `holy-places/somnath-1600.jpg` / `-800.jpg` / `-400.jpg` | [Somanath mandir (cropped).jpg](https://commons.wikimedia.org/wiki/File:Somanath_mandir_(cropped).jpg) | B. SurajPatro1997 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `holy-places/tirupati-balaji-1600.jpg` / `-800.jpg` / `-400.jpg` | [Sri Venkateswara Swamy Temple in Tirumala in Chittoor district,Andhra Pradesh.jpg](https://commons.wikimedia.org/wiki/File:Sri_Venkateswara_Swamy_Temple_in_Tirumala_in_Chittoor_district,Andhra_Pradesh.jpg) | Siddharth Verma 101 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+
 ## Licensing note
 
 The `G/…` (Getty) images and the hero video were licensed through GoDaddy's builder for use on the GoDaddy-hosted site. Before serving this rebuild from another host, the owner should confirm that the licence allows use outside GoDaddy, or replace those files with images they own the rights to.

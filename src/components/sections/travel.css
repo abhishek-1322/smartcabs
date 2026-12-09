@@ -74,10 +74,11 @@
   position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 8px;
   display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px;
   border-radius: 12px; background: rgba(255, 255, 255, .95); color: var(--c-ink-2);
-  font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 15px; font-weight: 700; line-height: 1.2; text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .12); transition: background .3s;
 }
 .place-card__name svg { flex: none; color: var(--c-ink-2); }
+.place-card__name > span { min-width: 0; overflow-wrap: anywhere; }
 
 /* Hover effects only on devices with a real pointer; touch gets a press state instead */
 @media (hover: hover) and (pointer: fine) {
@@ -106,7 +107,7 @@
   .place-grid li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
   .place-grid li:last-child:nth-child(3n + 1) .place-card { aspect-ratio: 4 / 1; }
   .place-grid li:last-child:nth-child(3n + 1) .place-card img { object-position: center 40%; }
-  .place-grid li:last-child:nth-child(3n + 1) .place-card__name { left: 50%; right: auto; transform: translateX(-50%); padding: 6px 22px; }
+  .place-grid li:last-child:nth-child(3n + 1) .place-card__name { left: 50%; right: auto; transform: translateX(-50%); padding: 6px 22px; white-space: nowrap; }
   .airport-card__media { aspect-ratio: 16 / 9; }
 }
 
@@ -123,6 +124,7 @@
   .airport-grid, .place-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .place-grid li:last-child:nth-child(3n + 1) { grid-column: auto; }
   .place-grid li:last-child:nth-child(3n + 1) .place-card { aspect-ratio: 4 / 3.2; }
+  .place-grid li:last-child:nth-child(3n + 1) .place-card__name { left: 6px; right: 6px; transform: none; padding: 6px 4px; white-space: normal; }
   .airport-card, .place-card { border-radius: 14px; }
   .airport-card__foot { gap: 6px; padding: 10px 10px 12px; }
   .airport-card__pre { font-size: 12px; }

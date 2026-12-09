@@ -148,6 +148,9 @@ export const ChevronLeftIcon = (p) => <Stroke {...p}><polyline points="15 18 9 1
 export const ChevronRightIcon = (p) => <Stroke {...p}><polyline points="9 18 15 12 9 6" /></Stroke>;
 export const InfoIcon = (p) => <Stroke {...p}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></Stroke>;
 export const RefundIcon = (p) => <Stroke {...p}><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></Stroke>;
+export const TempleIcon = (p) => (
+  <Stroke {...p}><path d="M12 2v3" /><path d="M8 11 12 5l4 6" /><path d="M5 11h14v10H5z" /><path d="M10 21v-4a2 2 0 0 1 4 0v4" /><path d="M3 21h18" /></Stroke>
+);
 export const PlaneIcon = (p) => <Stroke {...p}><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></Stroke>;
 export const UsersIcon = (p) => (
   <Stroke {...p}>

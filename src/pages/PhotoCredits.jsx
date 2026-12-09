@@ -9,13 +9,14 @@ export default function PhotoCredits() {
   const groups = [
     { title: 'Airport transfers', items: TRAVEL.airports.items },
     { title: 'Popular tourist places', items: TRAVEL.places.items },
+    { title: 'Holy places & religious destinations', items: TRAVEL.holy.items },
   ];
   return (
     <Layout>
       <section className="sec sec--white credits">
         <div className="container credits__inner">
           <h1 className="sec-title">Photo Credits</h1>
-          <p className="credits__intro">The airport and tourist place photos on this website come from Wikimedia Commons and are used under the licences below. They have been cropped and resized.</p>
+          <p className="credits__intro">The airport, tourist place and holy place photos on this website come from Wikimedia Commons and are used under the licences below. They have been cropped and resized.</p>
           {groups.map((g) => (
             <div key={g.title} className="credits__group">
               <h2>{g.title}</h2>

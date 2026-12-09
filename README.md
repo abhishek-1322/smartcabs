@@ -31,7 +31,7 @@ src/
   data/            all copy, links, form definitions, SEO meta (verbatim from the live site)
   components/
     layout/        PromoBanner, Header (+ mobile drawer), Footer, Layout
-    sections/      Hero, Booking (One Way / Round-Trip tabs), Fleet, Spotlight, Travel (airports + tourist places), Countdown, Refund, Contact
+    sections/      Hero, Booking (One Way / Round-Trip tabs), Fleet, Spotlight, Travel (airports + tourist places + holy places), Countdown, Refund, Contact
     forms/         EnquiryForm, floating-label FormField, reCAPTCHA notice
     widgets/       SitePopup, CookieBanner, ChatWidget, FloatingActions (WhatsApp + Call Now)
     ui/            Icons (SVGs copied from the live site), Marquee
@@ -51,6 +51,7 @@ The header, hero, colours, fonts and images are unchanged from the original site
 - **Our Services – "Your Travel, Our Priority"** (replaced the 32-route "To Delhi Airport" list, December 2026):
   - **Airport Transfers:** four cards with an airport photo. They cover Delhi, Chandigarh, Amritsar and Halwara airports, each "All Punjab to … & Vice Versa".
   - **Popular Tourist Places:** ten photo cards, in this order: Kashmir, Manali, Chandigarh, Rishikesh, Mussoorie, Shimla, Dharamshala, Dalhousie, Jaipur, Amritsar.
+  - **Holy Places & Religious Destinations** (added December 2026, `#holy-places`): ten photo cards with the same design and responsive grid as the tourist places (5 per row on desktop, 3 on tablet with the last as a wide banner, 2 on phones). In order: Kedarnath, Haridwar (Har Ki Pauri), Vaishno Devi, Kashi Vishwanath, Ayodhya Ram Mandir, Badrinath, Golden Temple, Jagannath Puri, Somnath, Tirupati Balaji. Each opens WhatsApp with "I want to BOOK A CAB TO …". The photos are HD Wikimedia Commons images (see `docs/ASSETS.md`). The Ayodhya card shows a gateway inside the temple complex, because Commons has no freely licensed photo of the main temple building yet. Long names wrap to a second line instead of being cut off.
   - **Responsive layout** (follows the owner's desktop / tablet / mobile reference):
     - Desktop (1025 px and up): airports 4 per row (photo on top, text and arrow below); places 5 per row.
     - Tablet (768–1024 px): airports 2 per row; places 3 per row, with the 10th place shown as a full-width banner so the grid has no gaps.
@@ -58,7 +59,7 @@ The header, hero, colours, fonts and images are unchanged from the original site
     - Hover lift and zoom apply only on devices with a mouse. Touch screens get a press effect instead.
   - Every card opens WhatsApp with a pre-filled enquiry for that airport or destination. This is the same booking channel the fleet cards use.
   - "Book Your Ride Today" scrolls to the booking form.
-  - The footer links "Airport Transfers" (`/#services`) and "Tourist Places" (`/#tourist-places`) replace "Delhi Airport Pricing".
+  - The footer links "Airport Transfers" (`/#services`) "Tourist Places" (`/#tourist-places`) and "Holy Places" (`/#holy-places`) replace "Delhi Airport Pricing".
   - Edit the cards in `TRAVEL` in `src/data/site.js`. Each photo's credit is listed on the "Photo Credits" page (`/photo-credits`, linked from the footer; the link was taken out of the section at the owner's request), and in `docs/ASSETS.md`.
 - **Countdown, refund policy and contact:** rebuilt as cards. The refund wording is unchanged. The contact form is always visible, and the map is rounded with a "Get directions" button.
 - **Call Now** (dials +91 94644 19801) appears in:
@@ -155,7 +156,7 @@ All 99 site checks, 20 About-page checks and 26 Contact-page checks pass at 1440
 - Validation on every form.
 - The 503 error message, with a call link.
 - Fleet filters.
-- The Our Services section: card names, order and WhatsApp links; all 14 photos load; cards per row at each width; images use `object-fit: cover`; no clipped text; the mobile CTA is full width; no card overflows; the CTA scrolls to the booking form; no credits link in the section; the /photo-credits page lists all 14 credits.
+- The Our Services section: card names, order and WhatsApp links; all 24 photos load; cards per row at each width; images use `object-fit: cover`; no clipped text; the mobile CTA is full width; no card overflows; the CTA scrolls to the booking form; no credits link in the section; the /photo-credits page lists all 24 credits.
 - Slideshow controls, the hours toggle and the directions link.
 - Call Now and WhatsApp links, and that the floating WhatsApp and Call Now buttons sit at the bottom corners with no chat bubble.
 - Footer section links from the FAQ page.

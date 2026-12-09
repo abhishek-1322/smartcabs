@@ -132,6 +132,22 @@ export const TRAVEL = {
       { slug: 'amritsar', name: 'Amritsar', image: photo('destinations/amritsar'), credit: { author: 'Oleg Yunakov', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20AMRITSAR') },
     ],
   },
+  holy: {
+    title: 'Holy Places & Religious Destinations',
+    subtitle: 'Book a comfortable cab for your pilgrimage to India’s most visited holy places',
+    items: [
+      { slug: 'kedarnath', name: 'Kedarnath', alt: 'Kedarnath Temple, Uttarakhand', image: photo('holy-places/kedarnath'), credit: { author: 'Shivam Kumar 766', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Kedarnath_Temple_in_Rainy_season.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20KEDARNATH') },
+      { slug: 'haridwar', name: 'Haridwar', alt: 'Har Ki Pauri, Haridwar, Uttarakhand', image: photo('holy-places/haridwar'), credit: { author: 'Livefree2013', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Har_Ki_Pauri,_Haridwar.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20HARIDWAR') },
+      { slug: 'vaishno-devi', name: 'Vaishno Devi', alt: 'Mata Vaishno Devi Bhawan, Katra, Jammu & Kashmir', image: photo('holy-places/vaishno-devi'), credit: { author: 'Devansh srivastav', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Vaisno_dev_bhawan.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20VAISHNO%20DEVI%20(KATRA)') },
+      { slug: 'kashi-vishwanath', name: 'Kashi Vishwanath', alt: 'Kashi Vishwanath Temple, Varanasi, Uttar Pradesh', image: photo('holy-places/kashi-vishwanath'), credit: { author: 'Gannu03', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Shri_Kashi_Vishwanath_Temple_6.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20KASHI%20VISHWANATH%20(VARANASI)') },
+      { slug: 'ayodhya-ram-mandir', name: 'Ayodhya Ram Mandir', alt: 'Gateway in the Shri Ram Janmabhoomi Mandir complex, Ayodhya, Uttar Pradesh', image: photo('holy-places/ayodhya-ram-mandir'), credit: { author: 'Gamerzer', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Illuminated_gateway_inside_Shri_Ram_Janmabhoomi_Mandir_complex,_Ayodhya.png' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20AYODHYA%20RAM%20MANDIR') },
+      { slug: 'badrinath', name: 'Badrinath', alt: 'Badrinath Temple, Uttarakhand', image: photo('holy-places/badrinath'), credit: { author: 'Harshit SR', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Badrinath_Temple.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20BADRINATH') },
+      { slug: 'golden-temple', name: 'Golden Temple', alt: 'Golden Temple (Sri Harmandir Sahib), Amritsar, Punjab', image: photo('holy-places/golden-temple'), credit: { author: 'Bernard Gagnon', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Golden_Temple,_Amritsar_02.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20GOLDEN%20TEMPLE%20(AMRITSAR)') },
+      { slug: 'jagannath-puri', name: 'Jagannath Puri', alt: 'Jagannath Temple, Puri, Odisha', image: photo('holy-places/jagannath-puri'), credit: { author: 'Prachites', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0', source: 'https://commons.wikimedia.org/wiki/File:Shri_Jagannath_temple.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20JAGANNATH%20PURI') },
+      { slug: 'somnath', name: 'Somnath', alt: 'Somnath Temple, Gujarat', image: photo('holy-places/somnath'), credit: { author: 'B. SurajPatro1997', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Somanath_mandir_(cropped).jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20SOMNATH') },
+      { slug: 'tirupati-balaji', name: 'Tirupati Balaji', alt: 'Sri Venkateswara Temple, Tirumala (Tirupati), Andhra Pradesh', image: photo('holy-places/tirupati-balaji'), credit: { author: 'Siddharth Verma 101', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/wiki/File:Sri_Venkateswara_Swamy_Temple_in_Tirumala_in_Chittoor_district,Andhra_Pradesh.jpg' }, href: whatsapp('I%20want%20to%20BOOK%20A%20CAB%20TO%20TIRUPATI%20BALAJI') },
+    ],
+  },
   cta: { label: 'Book Your Ride Today', href: '#booking' },
 };
 
@@ -325,6 +341,7 @@ export const FOOTER = {
     { label: 'Our Fleets', to: '/#fleet' },
     { label: 'Airport Transfers', to: '/#services' },
     { label: 'Tourist Places', to: '/#tourist-places' },
+    { label: 'Holy Places', to: '/#holy-places' },
     { label: 'About Us', to: '/about' },
     { label: 'Contact Us', to: '/contact' },
     { label: 'FAQ', to: '/faq' },

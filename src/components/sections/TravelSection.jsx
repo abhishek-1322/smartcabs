@@ -1,8 +1,8 @@
-import { ArrowRightIcon, MapPinIcon, PlaneIcon } from '../ui/Icons.jsx';
+import { ArrowRightIcon, MapPinIcon, PlaneIcon, TempleIcon } from '../ui/Icons.jsx';
 import { TRAVEL } from '../../data/site.js';
 import './travel.css';
 
-// "Our Services": the four consolidated airport transfers and popular tourist places.
+// "Our Services": the four consolidated airport transfers, popular tourist places and holy places.
 // Every card is a link that opens WhatsApp with a pre-filled enquiry for that trip.
 function AirportCard({ item }) {
   return (
@@ -30,10 +30,10 @@ function PlaceCard({ item }) {
   return (
     <li>
       <a className="place-card" href={item.href} target="_blank" rel="noopener noreferrer"
-        aria-label={`Book a cab to ${item.name} on WhatsApp`}>
+        aria-label={`Book a cab to ${item.alt || item.name} on WhatsApp`}>
         <img src={item.image.src} srcSet={item.image.srcSet} sizes="(min-width: 1025px) 230px, (min-width: 768px) 100vw, 50vw"
-          alt={item.name} loading="lazy" width="800" height="600" />
-        <span className="place-card__name"><MapPinIcon size={15} />{item.name}</span>
+          alt={item.alt || item.name} loading="lazy" width="800" height="600" />
+        <span className="place-card__name"><MapPinIcon size={15} /><span>{item.name}</span></span>
       </a>
     </li>
   );
@@ -52,7 +52,7 @@ function PanelHead({ icon, title, subtitle, id }) {
 }
 
 export default function TravelSection() {
-  const { airports, places } = TRAVEL;
+  const { airports, places, holy } = TRAVEL;
   return (
     <section className="sec travel" id="services">
       <svg className="travel__deco travel__deco--plane" viewBox="0 0 320 200" aria-hidden="true">
@@ -87,6 +87,13 @@ export default function TravelSection() {
             <PanelHead icon={<MapPinIcon size={30} />} title={places.title} subtitle={places.subtitle} id="tourist-places-title" />
             <ul className="place-grid">
               {places.items.map((p) => <PlaceCard key={p.slug} item={p} />)}
+            </ul>
+          </div>
+
+          <div className="travel-panel reveal" data-delay="2" id="holy-places" aria-labelledby="holy-places-title">
+            <PanelHead icon={<TempleIcon size={30} />} title={holy.title} subtitle={holy.subtitle} id="holy-places-title" />
+            <ul className="place-grid">
+              {holy.items.map((p) => <PlaceCard key={p.slug} item={p} />)}
             </ul>
           </div>
         </div>
