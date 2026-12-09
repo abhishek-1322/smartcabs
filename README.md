@@ -107,6 +107,11 @@ The header, hero, colours, fonts and images are unchanged from the original site
   - Only contact details already on the site are used. The site has no business email address, so none is shown.
   - Own title, description and canonical tag; listed in the sitemap.
 - **Mobile heading sizes** (December 2026): below 768 px, section headings are 26 px (24 px under 375 px), the home hero title is 32 px (28 px), and card headings are 20–22 px. The shared sizes are set once in `src/styles/global.css` (`--fs-lg`, `--fs-xl`, `--fs-xxl`); page titles that use `clamp()` have matching minimums. Tablet and desktop sizes are unchanged.
+- **"Deep" theme preview** (December 2026, not yet the default):
+  - `/?theme=deep` turns on a richer, slightly darker version of the site; `/?theme=default` switches back. The choice is remembered in `localStorage` (`sc-theme-preview`) while browsing, so you can click through every page.
+  - Changes: deeper gold (`#D4AF37`) for buttons and highlights, warmer cream backgrounds, darker body text, and Our Fleets as a dark section. Layout and content are unchanged.
+  - Files: `src/theme.js` (the switch, runs before React so there is no flash) and `src/styles/theme-deep.css` (every rule scoped to `html[data-theme='deep']`). Without the parameter the site is pixel-identical to before.
+  - To make it permanent: move the token values into `:root` in `src/styles/global.css`, drop the `html[data-theme='deep']` prefix from the other rules, and delete `src/theme.js` and its import in `src/main.jsx`.
 - **Navigation bar** (redesigned December 2026):
   - It stays pinned to the top while scrolling. Once you scroll, it gets a frosted white background, a shadow and a smaller logo. Its height stays the same, so the page never jumps.
   - Desktop (1025 px and up): logo with the "Smart Cabs" name, the menu as a centred pill bar (the current page is dark with gold text), and the Call Now pill.
