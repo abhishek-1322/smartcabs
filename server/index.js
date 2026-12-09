@@ -6,10 +6,9 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FORMS, validateForm } from '../src/data/forms.js';
 import { PAGE_META } from '../src/data/seo.js';
-import { sendSubmission, isMailConfigured } from './mailer.js';
-import { verifyRecaptcha } from './recaptcha.js';
+import { isMailConfigured } from './mailer.js';
+import { handleFormSubmission } from './handleForm.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
@@ -24,35 +23,8 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.post('/api/forms/:formId', async (req, res) => {
-  const form = FORMS[req.params.formId];
-  if (!form) return res.status(404).json({ ok: false, error: 'unknown_form' });
-
-  const body = req.body || {};
-  // Honeypot field (same idea as the live site's hidden `_app_id` input).
-  if (body._app_id) return res.status(400).json({ ok: false, error: 'rejected' });
-
-  const values = {};
-  form.fields.forEach((f) => {
-    values[f.name] = typeof body[f.name] === 'string' ? body[f.name].slice(0, 5000) : '';
-  });
-  const errors = validateForm(req.params.formId, values);
-  if (Object.keys(errors).length) return res.status(422).json({ ok: false, error: 'validation', errors });
-
-  const captcha = await verifyRecaptcha(body.recaptchaToken, req.ip);
-  if (!captcha.ok) return res.status(400).json({ ok: false, error: 'recaptcha' });
-
-  if (!isMailConfigured()) {
-    console.warn(`[forms] ${req.params.formId} submission received but SMTP is not configured (.env)`);
-    return res.status(503).json({ ok: false, error: 'not_configured' });
-  }
-
-  try {
-    await sendSubmission(form, values);
-    return res.json({ ok: true });
-  } catch (err) {
-    console.error('[forms] send failed:', err.message);
-    return res.status(502).json({ ok: false, error: 'send_failed' });
-  }
+  const result = await handleFormSubmission(req.params.formId, req.body, req.ip);
+  res.status(result.status).json(result.json);
 });
 
 app.use('/api', (_req, res) => res.status(404).json({ ok: false, error: 'not_found' }));

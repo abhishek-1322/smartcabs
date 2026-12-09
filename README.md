@@ -27,6 +27,8 @@ In production, `npm start` serves `dist/` and the API from one Node process. For
 
 ```
 server/            Express API (form submission -> SMTP) + production static server
+                   handleForm.js is shared with the Vercel function; mail-test.js checks SMTP
+api/forms/         Vercel serverless function for POST /api/forms/:formId
 src/
   data/            all copy, links, form definitions, SEO meta (verbatim from the live site)
   components/
@@ -150,6 +152,36 @@ Set the following in `.env`:
 | `RECAPTCHA_SECRET` + `VITE_RECAPTCHA_SITE_KEY` | Optional Google reCAPTCHA v3. These keys belong to the owner's Google account; the live site's keys are GoDaddy's and cannot be reused. Set both, or neither. |
 
 **If SMTP is not configured, nothing is faked.** The API answers `503`, and the form shows the live site's error text: "Something went wrong while sending your message, please try again later". The visitor's input stays in the form. Each email has the visitor's address as Reply-To, so the owner can answer directly.
+
+### Email (GoDaddy SMTP)
+
+Form emails go out through the GoDaddy Professional Email mailbox **info@smartcabs.in**:
+
+| Variable | Value |
+|---|---|
+| `SMTP_HOST` | `smtpout.secureserver.net` |
+| `SMTP_PORT` | `465` |
+| `SMTP_SECURE` | `true` |
+| `SMTP_USER` | `info@smartcabs.in` |
+| `SMTP_PASS` | the mailbox password |
+| `MAIL_FROM` | `Smart Cabs Website <info@smartcabs.in>` (it must be the mailbox you log in with, because GoDaddy refuses other sender addresses) |
+| `MAIL_TO` | `info@smartcabs.in` |
+
+**Running locally, or on your own Node host (`npm start`):**
+1. Run `cp .env.example .env`. The GoDaddy values are already filled in.
+2. Put the password in `SMTP_PASS`.
+3. Run `npm run mail:test` to check the login only, or `npm run mail:test -- --send` to also send a test email to `MAIL_TO`.
+
+**Vercel:**
+- The Express server doesn't run on Vercel, so `api/forms/[formId].js` handles the same endpoint as a serverless function, with the same validation and mailer (`server/handleForm.js`).
+- Add the seven variables in Project → Settings → Environment Variables, for Production (and Preview if wanted), then **redeploy**. Variables only apply to new deployments.
+- Until they're set, the function answers `503`, and the form shows the error message.
+
+**Troubleshooting:**
+- `535` / authentication failed: wrong password, or SMTP sign-in is turned off for the mailbox in GoDaddy's Email & Office dashboard.
+- Timeout or connection refused: try `SMTP_PORT=587` with `SMTP_SECURE=false`.
+- Mail lands in spam: make sure the domain's SPF TXT record includes `include:secureserver.net`.
+- Never commit `.env`; it's in `.gitignore`.
 
 There is also a hidden honeypot field, `_app_id` (the same name the live forms use), to block simple bots. The API rejects malformed or oversized bodies with a JSON error.
 

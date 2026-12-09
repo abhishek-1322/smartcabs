@@ -6,7 +6,7 @@ export function isMailConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.MAIL_TO);
 }
 
-function getTransporter() {
+export function getTransporter() {
   if (!transporter) {
     transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
