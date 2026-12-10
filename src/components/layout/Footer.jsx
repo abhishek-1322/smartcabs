@@ -73,7 +73,7 @@ export default function Footer() {
               <li>
                 <PhoneIcon size={18} />
                 <span>
-                  <a href={BUSINESS.phonePrimarySpaced.href}>{BUSINESS.phonePrimarySpaced.label}</a><br />
+                  <a href={BUSINESS.phonePrimarySpaced.href}>{BUSINESS.phonePrimarySpaced.label} ,</a>
                   <a href={BUSINESS.phoneSecondary.href}>{BUSINESS.phoneSecondary.label}</a>
                 </span>
               </li>

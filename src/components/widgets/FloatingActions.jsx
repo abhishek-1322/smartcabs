@@ -21,6 +21,7 @@ export default function FloatingActions() {
         <span className="float-call__text">
           <strong>{CALL_NOW.label}</strong>
           <small>{CALL_NOW.number}</small>
+          <small>{CALL_NOW.secondaryNumber}</small>
         </span>
       </a>
     </>

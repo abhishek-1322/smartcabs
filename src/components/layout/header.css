@@ -136,6 +136,7 @@
 .nav-drawer__link.is-active { background: var(--c-dark); color: var(--c-primary); }
 .nav-drawer__link.is-active svg { color: var(--c-primary); }
 .nav-drawer__contact { margin-top: auto; padding: 24px 20px 28px; display: grid; gap: 10px; }
+.nav-darwer-contact-numbers{ display: flex; flex-direction: column; }
 .nav-drawer__label { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgb(176, 136, 20); }
 .nav-drawer__address { margin-top: 4px; font-size: 13px; color: var(--c-body); text-align: center; }
 @media (min-width: 1025px) { .nav-drawer, .nav-backdrop { display: none; } }

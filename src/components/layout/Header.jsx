@@ -26,6 +26,7 @@ function CallButton() {
       <span className="header-call__text">
         <small>{CALL_NOW.label}</small>
         <strong>{CALL_NOW.number}</strong>
+        <strong>{CALL_NOW.secondaryNumber}</strong>
       </span>
     </a>
   );

@@ -57,6 +57,14 @@ export default function Contact() {
               <span className="cp-card__icon"><MapPinIcon size={24} /></span>
               <h2>Visit us</h2>
               <p className="cp-card__lines"><span>{BUSINESS.addressContact}</span></p>
+              {/* <a
+                className="cp-card__link"
+                href="https://www.google.com/maps/dir/?api=1&destination=Smart+Cabs+Taxi+Service,+Street+No+4,+Hargovind+Pura,+Civil+Lines,+Ludhiana,+Punjab+141001"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Directions1
+              </a> */}
               <a className="cp-card__link" href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer">{CONTACT.directionsLabel} <ArrowRightIcon size={16} /></a>
             </li>
             <li className="cp-card reveal" data-delay="3">
