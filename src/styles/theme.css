@@ -1,7 +1,8 @@
 /* ==========================================================================
-   "Deep" theme preview – a richer, slightly darker version of the gold/cream look.
-   Active only when <html data-theme="deep"> (set by src/theme.js from ?theme=deep).
-   To make it permanent: move these values into :root in global.css and delete theme.js.
+   Site theme ("Deep") – a richer, slightly darker version of the gold/cream look
+   (deeper gold, warmer cream, darker body text, dark Our Fleets section).
+   Always on: index.html sets <html data-theme="deep">. The attribute keeps these
+   rules more specific than the component CSS that loads after this file.
    ========================================================================== */
 
 /* ---------- Tokens ---------- */

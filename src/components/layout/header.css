@@ -121,6 +121,13 @@
 }
 .nav-drawer__brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--c-ink-2); }
 .nav-drawer__brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.nav-drawer__brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.nav-drawer__motto { margin-top: 3px; font-size: 13px; font-weight: 400; font-style: italic; letter-spacing: .02em; color: var(--c-body); }
+@media (max-width: 359px) {
+  .nav-drawer__brand { gap: 8px; }
+  .nav-drawer__brand img { width: 40px; height: 40px; }
+  .nav-drawer__motto { font-size: 12px; letter-spacing: 0; }
+}
 .nav-drawer__close {
   width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: #fff; color: var(--c-ink-2); box-shadow: 0 2px 8px rgba(0, 0, 0, .1);

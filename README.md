@@ -128,12 +128,8 @@ The header, hero, colours, fonts and images are unchanged from the original site
     - the map with a directions card.
   - Only contact details already on the site are used. The site has no business email address, so none is shown.
   - Own title, description and canonical tag; listed in the sitemap.
-- **Mobile heading sizes** (December 2026): below 768 px, section headings are 26 px (24 px under 375 px), the home hero title is 32 px (28 px), and card headings are 20–22 px. The shared sizes are set once in `src/styles/global.css` (`--fs-lg`, `--fs-xl`, `--fs-xxl`); page titles that use `clamp()` have matching minimums. Tablet and desktop sizes are unchanged.
-- **"Deep" theme preview** (December 2026, not yet the default):
-  - `/?theme=deep` turns on a richer, slightly darker version of the site; `/?theme=default` switches back. The choice is remembered in `localStorage` (`sc-theme-preview`) while browsing, so you can click through every page.
-  - Changes: deeper gold (`#D4AF37`) for buttons and highlights, warmer cream backgrounds, darker body text, and Our Fleets as a dark section. Layout and content are unchanged.
-  - Files: `src/theme.js` (the switch, runs before React so there is no flash) and `src/styles/theme-deep.css` (every rule scoped to `html[data-theme='deep']`). Without the parameter the site is pixel-identical to before.
-  - To make it permanent: move the token values into `:root` in `src/styles/global.css`, drop the `html[data-theme='deep']` prefix from the other rules, and delete `src/theme.js` and its import in `src/main.jsx`.
+- **Theme** (December 2026): a richer, slightly darker version of the gold/cream look is the site's theme. It uses a deeper gold (`#D4AF37`) for buttons and highlights, warmer cream backgrounds and darker body text, and Our Fleets is a dark section. The colours are in `src/styles/theme.css`. `index.html` sets `<html data-theme="deep">`, which keeps those rules more specific than the component styles.
+- **Mobile text sizes** (December 2026): below 768 px, text is 1–2 px larger than before (body and card text 15–16 px, buttons 15 px, labels at least 13 px, headings 24/28/34 px). Everything is in one file, `src/styles/mobile-type.css`. Tablet and desktop are unchanged.
 - **Navigation bar** (redesigned December 2026):
   - Logo: the round Smart Cabs logo with the "Smart Cabs / All Over India Service" text and the motto "Safe Journey, Smart Choice" (`BUSINESS.motto`, also shown under the name in the footer), here and in the mobile menu, footer, favicons and link previews. The green and yellow "SMART CABS – Taxi Service" logo appears only in the welcome popup ("Give us a shout"). See `docs/ASSETS.md`.
   - It stays pinned to the top while scrolling. Once you scroll, it gets a frosted white background, a shadow and a smaller logo. Its height stays the same, so the page never jumps.
