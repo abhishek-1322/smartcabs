@@ -7,6 +7,7 @@ export const whatsapp = (text) => WA + text;
 
 export const BUSINESS = {
   name: 'Smart Cabs',
+  motto: 'Safe Journey, Smart Choice',
   phonePrimary: { label: '+91 94644 19801', href: 'tel:+919464419801' },
   phonePrimarySpaced: { label: '+91 94644 19801', href: 'tel:+919464419801' },
   phoneSecondary: { label: '+91 70592 23000', href: 'tel:+917059223000' },
@@ -28,15 +29,10 @@ export const NAV_LINKS = [
 
 export const IMG = '/assets/images';
 
-// Logo (supplied by the owner, 2026-12-10). Background made transparent; the
-// original is kept in docs/brand/. Favicons and app icons are made from it too.
-const LOGO_SRCSET = [200, 400, 600, 1200].map((w) => `${IMG}/brand/logo-2026-${w}.webp ${w}w`).join(', ');
 export const LOGO = {
-  src: `${IMG}/brand/logo-2026-400.webp`,
-  srcSet: LOGO_SRCSET,
-  width: 2134,
-  height: 694,
-  alt: 'Smart Cabs – Taxi Service',
+  src: `${IMG}/brand/logo-96x91.png`,
+  srcSet: `${IMG}/brand/logo-96x91.png, ${IMG}/brand/logo-192x182.png 2x, ${IMG}/brand/logo-288x273.png 3x`,
+  alt: 'Smart Cabs',
 };
 
 export const PROMO_TEXT = 'Get 20% off till 31st Oct, on your 1st RIDE!';
@@ -206,7 +202,17 @@ export const CONTACT = {
 };
 
 export const POPUP = {
-  image: { src: `${IMG}/brand/logo-2026-600.webp`, srcSet: LOGO_SRCSET, sizes: '(max-width: 560px) calc(100vw - 88px), 450px' },
+  // The green & yellow "SMART CABS – Taxi Service" logo (supplied by the owner,
+  // 2026-12-10, background made transparent; original in docs/brand/) is used
+  // only here, in the welcome popup. Everywhere else uses LOGO above.
+  image: {
+    src: `${IMG}/brand/logo-2026-600.webp`,
+    srcSet: [200, 400, 600, 1200].map((w) => `${IMG}/brand/logo-2026-${w}.webp ${w}w`).join(', '),
+    sizes: '(max-width: 560px) calc(100vw - 88px), 450px',
+    width: 2134,
+    height: 694,
+    alt: 'Smart Cabs – Taxi Service',
+  },
   title: '24X7 Hrs Available',
   description: 'We are just a Call/Text away',
   cta: { label: 'Give us a shout', href: whatsapp('I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20___%20TO%20___') },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CloseIcon } from '../ui/Icons.jsx';
-import { LOGO, POPUP } from '../../data/site.js';
+import { POPUP } from '../../data/site.js';
 import { getCookie, setCookie } from '../../utils/cookies.js';
 import './popup.css';
 
@@ -39,7 +39,7 @@ export default function SitePopup() {
           </div>
           <div className="popup__scroll">
             <div className="popup__logo">
-              <img className="popup__img" src={POPUP.image.src} srcSet={POPUP.image.srcSet} sizes={POPUP.image.sizes} alt={LOGO.alt} width={LOGO.width} height={LOGO.height} />
+              <img className="popup__img" src={POPUP.image.src} srcSet={POPUP.image.srcSet} sizes={POPUP.image.sizes} alt={POPUP.image.alt} width={POPUP.image.width} height={POPUP.image.height} />
             </div>
             <div className="popup__content">
               <h3 id="popup-title" className="popup__title">{POPUP.title}</h3>

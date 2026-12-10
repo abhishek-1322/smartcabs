@@ -10,7 +10,12 @@ import './header.css';
 export function Logo({ compact = false }) {
   return (
     <Link to="/" className={`site-logo${compact ? ' site-logo--compact' : ''}`} title={BUSINESS.name} aria-label={`${BUSINESS.name}, Main Page`}>
-      <img src={LOGO.src} srcSet={LOGO.srcSet} sizes="(max-width: 1024px) 150px, 185px" alt={LOGO.alt} width={LOGO.width} height={LOGO.height} className="site-logo__img" />
+      <img src={LOGO.src} srcSet={LOGO.srcSet} alt={LOGO.alt} width="96" height="91" className="site-logo__img" />
+      <span className="site-logo__text">
+        <span className="site-logo__name">{BUSINESS.name}</span>
+        <span className="site-logo__tag">All Over India Service</span>
+        <span className="site-logo__motto">{BUSINESS.motto}</span>
+      </span>
     </Link>
   );
 }
