@@ -39,7 +39,6 @@ html[data-theme='deep'] .faq-help { background: linear-gradient(120deg, var(--c-
 html[data-theme='deep'] .site-header { border-bottom-color: rgba(212, 175, 55, .4); }
 html[data-theme='deep'] .site-nav__list { border-color: rgba(212, 175, 55, .5); }
 html[data-theme='deep'] .site-nav__link:hover { background: rgba(212, 175, 55, .4); }
-html[data-theme='deep'] .site-logo__tag { color: rgb(150, 116, 16); }
 
 /* Booking section glow */
 html[data-theme='deep'] .booking__bg {

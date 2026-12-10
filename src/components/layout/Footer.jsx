@@ -29,8 +29,7 @@ export default function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <Link to="/" className="footer-brand__logo" aria-label={`${BUSINESS.name}, Main Page`}>
-              <img src={LOGO.src} srcSet={LOGO.srcSet} sizes="185px" alt={LOGO.alt} width={LOGO.width} height={LOGO.height} />
-              <span>{BUSINESS.name}</span>
+              <img src={LOGO.src} srcSet={LOGO.srcSet} sizes="220px" alt={LOGO.alt} width={LOGO.width} height={LOGO.height} />
             </Link>
             <p className="footer-brand__tagline">{FOOTER.tagline}</p>
             <p className="footer-brand__about">{FOOTER.about}</p>

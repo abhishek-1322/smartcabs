@@ -28,8 +28,7 @@ export default function MobileDrawer({ open, onClose }) {
       >
         <div className="nav-drawer__top">
           <span className="nav-drawer__brand">
-            <img src={LOGO.src} srcSet={LOGO.srcSet} sizes="112px" alt="" width={LOGO.width} height={LOGO.height} />
-            <span>{BUSINESS.name}</span>
+            <img src={LOGO.src} srcSet={LOGO.srcSet} sizes="140px" alt={LOGO.alt} width={LOGO.width} height={LOGO.height} />
           </span>
           <button type="button" className="nav-drawer__close" aria-label="Close navigation" onClick={onClose} tabIndex={tab}>
             <CloseIcon width="22" height="22" />
