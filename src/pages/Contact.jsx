@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout.jsx';
 import EnquiryForm from '../components/forms/EnquiryForm.jsx';
 import {
-  ArrowRightIcon, ClockIcon, DirectionIcon, InfoIcon, MapPinIcon, NavigationIcon, PhoneIcon, PlaneIcon, WhatsAppIcon,
+  ArrowRightIcon, ClockIcon, DirectionIcon, InfoIcon, MailIcon, MapPinIcon, NavigationIcon, PhoneIcon, PlaneIcon, WhatsAppIcon,
 } from '../components/ui/Icons.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 import { BUSINESS, CALL_NOW, CONTACT, CONTACT_PAGE, FOOTER, WHATSAPP_FLOAT } from '../data/site.js';
@@ -46,6 +46,12 @@ export default function Contact() {
               <h2>WhatsApp</h2>
               <p className="cp-card__lines"><span>{BUSINESS.phonePrimarySpaced.label}</span></p>
               <a className="cp-card__link" href={WHATSAPP_FLOAT.href} target="_blank" rel="noopener noreferrer">Start a chat <ArrowRightIcon size={16} /></a>
+            </li>
+            <li className="cp-card reveal" data-delay="2">
+              <span className="cp-card__icon"><MailIcon size={24} /></span>
+              <h2>Email us</h2>
+              <p className="cp-card__lines"><a href={BUSINESS.email.href}>{BUSINESS.email.label}</a></p>
+              <a className="cp-card__link" href={BUSINESS.email.href}>Write an email <ArrowRightIcon size={16} /></a>
             </li>
             <li className="cp-card reveal" data-delay="2">
               <span className="cp-card__icon"><MapPinIcon size={24} /></span>

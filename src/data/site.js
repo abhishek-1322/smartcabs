@@ -15,6 +15,7 @@ export const BUSINESS = {
   directionsUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
   mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
   contactPhone: { label: '+91 94644 19801', href: 'tel:+919464419801' },
+  email: { label: 'info@smartcabs.in', href: 'mailto:info@smartcabs.in' },
   copyright: 'Copyright © 2026 Smart Cabs - All Rights Reserved.',
 };
 
@@ -27,10 +28,15 @@ export const NAV_LINKS = [
 
 export const IMG = '/assets/images';
 
+// Logo (supplied by the owner, 2026-12-10). Background made transparent; the
+// original is kept in docs/brand/. Favicons and app icons are made from it too.
+const LOGO_SRCSET = [200, 400, 600, 1200].map((w) => `${IMG}/brand/logo-2026-${w}.webp ${w}w`).join(', ');
 export const LOGO = {
-  src: `${IMG}/brand/logo-96x91.png`,
-  srcSet: `${IMG}/brand/logo-96x91.png, ${IMG}/brand/logo-192x182.png 2x, ${IMG}/brand/logo-288x273.png 3x`,
-  alt: 'Smart Cabs',
+  src: `${IMG}/brand/logo-2026-400.webp`,
+  srcSet: LOGO_SRCSET,
+  width: 2134,
+  height: 694,
+  alt: 'Smart Cabs – Taxi Service',
 };
 
 export const PROMO_TEXT = 'Get 20% off till 31st Oct, on your 1st RIDE!';
@@ -200,11 +206,7 @@ export const CONTACT = {
 };
 
 export const POPUP = {
-  image: {
-    src: `${IMG}/popup/popup-logo-515x234.jpeg`,
-    srcSet: `${IMG}/popup/popup-logo-515x234.jpeg 1x, ${IMG}/popup/popup-logo-1024x465.jpeg 2x`,
-    mobileSrcSet: `${IMG}/popup/popup-logo-403x183.jpeg 1x, ${IMG}/popup/popup-logo-1024x465.jpeg 2x`,
-  },
+  image: { src: `${IMG}/brand/logo-2026-600.webp`, srcSet: LOGO_SRCSET, sizes: '(max-width: 560px) calc(100vw - 88px), 450px' },
   title: '24X7 Hrs Available',
   description: 'We are just a Call/Text away',
   cta: { label: 'Give us a shout', href: whatsapp('I%20want%20to%20KNOW%20ABOUT%20TRIP%20FAIRS%20FROM%20___%20TO%20___') },

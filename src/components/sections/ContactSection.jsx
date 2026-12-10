@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import EnquiryForm from '../forms/EnquiryForm.jsx';
-import { CaretDownIcon, ClockIcon, DirectionIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons.jsx';
+import { CaretDownIcon, ClockIcon, DirectionIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons.jsx';
 import { BUSINESS, CALL_NOW, CONTACT, WHATSAPP_FLOAT } from '../../data/site.js';
 import './contact.css';
 
@@ -79,6 +79,10 @@ export default function ContactSection() {
               <li>
                 <span className="icon-badge"><PhoneIcon size={20} /></span>
                 <div><span className="contact__k">Phone</span><p><a className="link" href={BUSINESS.contactPhone.href}>{BUSINESS.contactPhone.label}</a></p></div>
+              </li>
+              <li>
+                <span className="icon-badge"><MailIcon size={20} /></span>
+                <div><span className="contact__k">Email</span><p><a className="link" href={BUSINESS.email.href}>{BUSINESS.email.label}</a></p></div>
               </li>
               <li>
                 <span className="icon-badge"><ClockIcon size={20} /></span>

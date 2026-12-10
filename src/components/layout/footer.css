@@ -24,7 +24,8 @@
 @media (min-width: 1024px) { .footer-main { grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 48px; } }
 
 .footer-brand__logo { display: inline-flex; align-items: center; gap: 14px; color: #fff; }
-.footer-brand__logo img { width: 64px; height: auto; border-radius: 50%; }
+.footer-brand__logo { flex-wrap: wrap; }
+.footer-brand__logo img { width: auto; height: 60px; }
 .footer-brand__logo span { font-family: var(--font-display); font-size: 26px; }
 .footer-brand__tagline { margin-top: 16px; font-family: var(--font-display); font-size: 18px; color: var(--c-primary); }
 .footer-brand__about { margin-top: 10px; font-size: 15px; line-height: 1.7; }
