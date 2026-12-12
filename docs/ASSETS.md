@@ -11,10 +11,20 @@ Base paths used for downloads:
 
 | File | Size | Source | Used for |
 |---|---|---|---|
-| `logo-original.png` | 1024×970 | `B/blob-225b96b.png` | og/twitter image |
-| `logo-96x91.png`, `logo-192x182.png`, `logo-288x273.png` | 1×/2×/3× | `B/blob-225b96b.png/:/rs=w:96,h:91,cg:true,m/cr=w:96,h:91/qt=q:95` (and similar) | header logo, chat avatar |
+| `logo-original.png` | 1024×970 | `B/blob-225b96b.png` | og/twitter image, schema.org logo |
+| `logo-96x91.png`, `logo-192x182.png`, `logo-288x273.png` | 1×/2×/3× | `B/blob-225b96b.png/:/rs=w:96,h:91,cg:true,m/cr=w:96,h:91/qt=q:95` (and similar) | header, mobile menu and footer logo |
 | `icon-57.png` … `icon-512.png` | see file | `B/blob-225b96b.png/:/rs=w:N,h:N,m` | apple-touch icons, manifest |
 | `favicon-original.jpeg`, `favicon-16/24/32/48/64.jpeg` | see file | `B/favicon/fdbbf09d-…/69903a54-….jpeg/:/rs=w:N,h:N,m` | favicons |
+| `logo-2026-200/400/600/1200.webp` | 200–1200 px wide, transparent | **welcome popup only** (`POPUP.image` in `src/data/site.js`) |
+
+**Popup logo (2026-12-10).** The green and yellow "SMART CABS – Taxi Service – Safe Journey Smart Choice" logo was supplied by the owner as a 2135×736 PNG on a white background. The original is kept in `docs/brand/logo-2026-source.png`; it isn't deployed. By the owner's choice it appears only in the welcome popup; everything else uses the round logo above.
+
+How the webp files were made (Pillow):
+- The near-white area touching the image edge was made transparent. The white "SMART" letters are enclosed by the navy outline, so they stay white.
+- Pixels with a darkest channel of 243 or more became fully transparent; between 200 and 243 they got partial transparency, with the colour corrected so there's no white halo.
+- A 1–8 px empty margin was trimmed, giving 2134×694.
+
+The old popup banner (`popup/popup-logo-*.jpeg`) was removed; it remains in git history.
 
 The icons and favicons are not exactly square (for example 541×512). The CDN serves them that way to the live site too.
 
@@ -47,9 +57,6 @@ There is a 360 px (1×) and a 720 px (2×) file for each vehicle, cropped exactl
 
 `countdown-1644775768-1023/1535/1920/large.jpg`, from `G/1644775768/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:<w>,m`. The page picks one by viewport width.
 
-## Popup banner (`public/assets/images/popup/`)
-
-`popup-logo-515x234.jpeg` (desktop), `-1024x465` (2×) and `-403x183` (mobile), plus `-original`. Source: `B/WhatsApp Image 2026-10-14 at 10.14.01-5325750.jpeg` with crop `cr=t:21.88%,l:0%,w:100%,h:47.99%`.
 
 ## Fonts (`public/assets/fonts/`)
 

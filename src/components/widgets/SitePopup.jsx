@@ -38,10 +38,9 @@ export default function SitePopup() {
             </button>
           </div>
           <div className="popup__scroll">
-            <picture>
-              <source media="(max-width: 767px)" srcSet={POPUP.image.mobileSrcSet} />
-              <img className="popup__img" src={POPUP.image.src} srcSet={POPUP.image.srcSet} alt="" width="515" height="234" />
-            </picture>
+            <div className="popup__logo">
+              <img className="popup__img" src={POPUP.image.src} srcSet={POPUP.image.srcSet} sizes={POPUP.image.sizes} alt={POPUP.image.alt} width={POPUP.image.width} height={POPUP.image.height} />
+            </div>
             <div className="popup__content">
               <h3 id="popup-title" className="popup__title">{POPUP.title}</h3>
               <div className="popup__text"><p>{POPUP.description}</p></div>

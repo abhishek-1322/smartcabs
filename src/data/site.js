@@ -7,6 +7,7 @@ export const whatsapp = (text) => WA + text;
 
 export const BUSINESS = {
   name: 'Smart Cabs',
+  motto: 'Safe Journey, Smart Choice',
   phonePrimary: { label: '+91 94644 19801', href: 'tel:+919464419801' },
   phonePrimarySpaced: { label: '+91 94644 19801', href: 'tel:+919464419801' },
   phoneSecondary: { label: '+91 70592 23000', href: 'tel:+917059223000' },
@@ -15,6 +16,7 @@ export const BUSINESS = {
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Smart+Cabs+Taxi+Service,+Street+No+4,+Hargovind+Pura,+Civil+Lines,+Ludhiana,+Punjab+141001',
   mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3422.507447048511!2d75.82945509999999!3d30.928389100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a835354cca4dd%3A0xcc8bd13917686cb7!2sSmart%20Cabs%20Taxi%20Service!5e0!3m2!1sen!2sin!4v1796749879174!5m2!1sen!2sin',
   contactPhone: { label: '+91 94644 19801', href: 'tel:+919464419801' },
+  email: { label: 'info@smartcabs.in', href: 'mailto:info@smartcabs.in' },
   copyright: 'Copyright © 2026 Smart Cabs - All Rights Reserved.',
 };
 
@@ -200,10 +202,16 @@ export const CONTACT = {
 };
 
 export const POPUP = {
+  // The green & yellow "SMART CABS – Taxi Service" logo (supplied by the owner,
+  // 2026-12-10, background made transparent; original in docs/brand/) is used
+  // only here, in the welcome popup. Everywhere else uses LOGO above.
   image: {
-    src: `${IMG}/popup/popup-logo-515x234.jpeg`,
-    srcSet: `${IMG}/popup/popup-logo-515x234.jpeg 1x, ${IMG}/popup/popup-logo-1024x465.jpeg 2x`,
-    mobileSrcSet: `${IMG}/popup/popup-logo-403x183.jpeg 1x, ${IMG}/popup/popup-logo-1024x465.jpeg 2x`,
+    src: `${IMG}/brand/logo-2026-600.webp`,
+    srcSet: [200, 400, 600, 1200].map((w) => `${IMG}/brand/logo-2026-${w}.webp ${w}w`).join(', '),
+    sizes: '(max-width: 560px) calc(100vw - 88px), 450px',
+    width: 2134,
+    height: 694,
+    alt: 'Smart Cabs – Taxi Service',
   },
   title: '24X7 Hrs Available',
   description: 'We are just a Call/Text away',

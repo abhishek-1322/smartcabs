@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Site theme – amber/yellow theme colour #FFC924 (the client's #ffc000db as it
+   looks on white), light yellow-cream backgrounds, darker body text and a dark
+   Our Fleets section. Gold *text* tokens (links, eyebrows) stay a darker gold
+   so they remain readable on white.
+   Always on: index.html sets <html data-theme="deep">. The attribute keeps these
+   rules more specific than the component CSS that loads after this file.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+html[data-theme='deep'] {
+  --c-primary: rgb(255, 201, 36);
+  --c-primary-hover: rgb(255, 212, 80);
+  --c-primary-hover-light: rgb(255, 229, 150);
+  --c-primary-hover-deep: rgb(232, 176, 0);
+  --c-cream: rgb(255, 241, 204);
+  --c-tagline: rgb(255, 201, 36);
+  --c-gold-heading: rgb(140, 112, 30);
+  --c-link: rgb(112, 90, 24);
+  --c-link-hover: rgb(64, 52, 14);
+  --c-nav: rgb(104, 84, 22);
+  --c-nav-hover: rgb(58, 47, 12);
+  --c-nav-underline: rgb(130, 104, 28);
+  --c-body: rgb(62, 62, 62);
+  --c-body-2: rgb(58, 58, 58);
+  --c-details: rgb(66, 66, 66);
+  --c-footer-details: rgb(60, 60, 60);
+  --c-dark: #141414;
+}
+
+/* ---------- Gold tints that are hard-coded in component CSS ---------- */
+html[data-theme='deep'] .btn--primary.btn--pill { box-shadow: 0 6px 18px rgba(255, 192, 0, .45); }
+html[data-theme='deep'] .btn--primary.btn--pill:hover { background: rgb(240, 182, 0); }
+html[data-theme='deep'] .icon-badge { background: rgba(255, 192, 0, .24); }
+
+/* Gold gradient boxes (footer call bar, About CTA, FAQ help card) */
+html[data-theme='deep'] .footer-cta,
+html[data-theme='deep'] .about-cta,
+html[data-theme='deep'] .faq-help { background: linear-gradient(120deg, var(--c-primary), rgb(255, 222, 120)); }
+
+/* Header */
+html[data-theme='deep'] .site-header { border-bottom-color: rgba(255, 192, 0, .4); }
+html[data-theme='deep'] .site-nav__list { border-color: rgba(255, 192, 0, .5); }
+html[data-theme='deep'] .site-nav__link:hover { background: rgba(255, 192, 0, .4); }
+html[data-theme='deep'] .site-logo__tag { color: rgb(150, 116, 16); }
+
+/* Booking section glow */
+html[data-theme='deep'] .booking__bg {
+  background:
+    radial-gradient(600px 240px at 10% 0%, rgba(255, 192, 0, .4), transparent 70%),
+    radial-gradient(500px 220px at 95% 10%, rgba(255, 192, 0, .28), transparent 70%);
+}
+
+/* Our Services: panel headings and decorations */
+html[data-theme='deep'] .travel-panel__head { background: linear-gradient(90deg, rgba(255, 192, 0, .38) 0%, rgba(255, 192, 0, .12) 55%, transparent 100%); }
+html[data-theme='deep'] .travel__deco--hills { color: rgba(255, 192, 0, .22); }
+html[data-theme='deep'] .travel__deco--wave { color: rgba(255, 192, 0, .5); }
+
+/* Page heroes: eyebrow pill borders */
+html[data-theme='deep'] .faq-hero__eyebrow,
+html[data-theme='deep'] .cp-hero__eyebrow { border-color: rgba(255, 192, 0, .6); }
+
+/* Refund highlight */
+html[data-theme='deep'] .refund__hl::after { background: rgba(255, 192, 0, .5); }
+
+/* ---------- Our Fleets becomes a dark section ---------- */
+html[data-theme='deep'] .fleet {
+  background:
+    radial-gradient(700px 300px at 85% 0%, rgba(255, 192, 0, .16), transparent 70%),
+    radial-gradient(600px 260px at 0% 100%, rgba(255, 192, 0, .1), transparent 70%),
+    #141414;
+}
+html[data-theme='deep'] .fleet .sec-title { color: #fff; }
+html[data-theme='deep'] .fleet .sec-sub { color: rgba(255, 255, 255, .75); }
+html[data-theme='deep'] .fleet .sec-eyebrow { color: var(--c-primary); }
+html[data-theme='deep'] .fleet .chip.is-active { background: var(--c-primary); color: var(--c-ink-2); }
+html[data-theme='deep'] .fleet .chip.is-active .chip__count { background: rgba(0, 0, 0, .12); }

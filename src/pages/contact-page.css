@@ -19,7 +19,8 @@
 /* Contact method cards (overlap the dark intro) */
 .cp-cards-wrap { position: relative; z-index: 1; padding: 1px 0 8px; background: #fff; }
 .cp-cards-wrap .cp-cards { margin-top: -64px; }
-.cp-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cp-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* 5 cards: in 2-column layouts the last one spans the full row */
 .cp-card {
   display: flex; flex-direction: column; padding: 28px 24px; border-radius: 22px; background: #fff;
   border: 1px solid rgba(235, 210, 109, .4); box-shadow: 0 16px 36px rgba(31, 27, 12, .1);
@@ -78,6 +79,7 @@
 /* Tablet */
 @media (max-width: 1024px) {
   .cp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cp-main__grid { grid-template-columns: minmax(0, 1fr); }
   .cp-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

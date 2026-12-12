@@ -132,6 +132,7 @@ export const YouTubeIcon = (p) => (
   </Stroke>
 );
 export const MapPinIcon = (p) => <Stroke {...p}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></Stroke>;
+export const MailIcon = (p) => <Stroke {...p}><rect x="2" y="4" width="20" height="16" rx="2" /><polyline points="22 6 12 13 2 6" /></Stroke>;
 export const ClockIcon = (p) => <Stroke {...p}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></Stroke>;
 export const CheckCircleIcon = (p) => <Stroke {...p}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></Stroke>;
 export const ShieldIcon = (p) => <Stroke {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></Stroke>;

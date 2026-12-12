@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRightIcon, ClockIcon, FacebookIcon, InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon, YouTubeIcon,
+  ArrowRightIcon, ClockIcon, FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon, YouTubeIcon,
 } from '../ui/Icons.jsx';
 import { BUSINESS, CALL_NOW, FOOTER, LOGO, SOCIAL_LINKS, WHATSAPP_FLOAT } from '../../data/site.js';
 import './footer.css';
@@ -30,7 +30,10 @@ export default function Footer() {
           <div className="footer-brand">
             <Link to="/" className="footer-brand__logo" aria-label={`${BUSINESS.name}, Main Page`}>
               <img src={LOGO.src} srcSet={LOGO.srcSet} alt={LOGO.alt} width="72" height="68" />
-              <span>{BUSINESS.name}</span>
+              <span className="footer-brand__text">
+                <span className="footer-brand__name">{BUSINESS.name}</span>
+                <span className="footer-brand__motto">{BUSINESS.motto}</span>
+              </span>
             </Link>
             <p className="footer-brand__tagline">{FOOTER.tagline}</p>
             <p className="footer-brand__about">{FOOTER.about}</p>
@@ -77,6 +80,7 @@ export default function Footer() {
                   <a href={BUSINESS.phoneSecondary.href}>{BUSINESS.phoneSecondary.label}</a>
                 </span>
               </li>
+              <li><MailIcon size={18} /><span><a href={BUSINESS.email.href}>{BUSINESS.email.label}</a></span></li>
               <li><ClockIcon size={18} /><span>{FOOTER.ctaTitle}</span></li>
             </ul>
           </div>

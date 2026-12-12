@@ -8,7 +8,8 @@
 .popup__close { display: flex; }
 .popup__close svg { padding: 4px; border-radius: 50%; background: #fff; color: var(--c-ink-3); }
 .popup__scroll { border-radius: 12px; overflow: hidden; }
-.popup__img { width: 100%; height: auto; border-radius: 12px 12px 0 0; }
+.popup__logo { padding: 28px 32px 0; background: #fff; }
+.popup__img { display: block; width: 100%; height: auto; }
 .popup__content { padding: 32px; }
 .popup__title {
   margin-bottom: 16px; font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.25;
