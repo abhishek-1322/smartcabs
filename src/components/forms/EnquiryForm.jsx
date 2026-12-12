@@ -1,5 +1,4 @@
 import FormField from './FormField.jsx';
-import RecaptchaNotice from './RecaptchaNotice.jsx';
 import useEnquiryForm from '../../hooks/useEnquiryForm.js';
 import { FORM_MESSAGES } from '../../data/forms.js';
 import { ArrowRightIcon, CheckCircleIcon, PhoneIcon } from '../ui/Icons.jsx';
@@ -75,7 +74,6 @@ export default function EnquiryForm({ formId, layout = 'contact', showTitle = tr
         </button>
         {onCancel && <button type="button" className="enquiry-form__cancel" onClick={onCancel}>Cancel</button>}
       </div>
-      <RecaptchaNotice />
     </form>
   );
 }
