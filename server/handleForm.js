@@ -2,9 +2,10 @@
 // Vercel serverless function (api/forms/[formId].js). Returns { status, json }.
 import { FORMS, validateForm } from '../src/data/forms.js';
 import { sendSubmission, isMailConfigured } from './mailer.js';
-import { verifyRecaptcha } from './recaptcha.js';
 
 export async function handleFormSubmission(formId, body, ip) {
+  console.log("isnide form handle")
+  console.log("body 8", body, formId, ip)
   const form = Object.prototype.hasOwnProperty.call(FORMS, formId) ? FORMS[formId] : undefined;
   if (!form) return { status: 404, json: { ok: false, error: 'unknown_form' } };
 
@@ -18,9 +19,6 @@ export async function handleFormSubmission(formId, body, ip) {
   });
   const errors = validateForm(formId, values);
   if (Object.keys(errors).length) return { status: 422, json: { ok: false, error: 'validation', errors } };
-
-  const captcha = await verifyRecaptcha(body.recaptchaToken, ip);
-  if (!captcha.ok) return { status: 400, json: { ok: false, error: 'recaptcha' } };
 
   if (!isMailConfigured()) {
     console.warn(`[forms] ${formId} submission received but SMTP is not configured`);
